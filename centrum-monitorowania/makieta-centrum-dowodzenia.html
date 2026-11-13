@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: app shell — sidebar „konsola” + panel główny; karta wątku wysuwa się z prawej jak panel instrumentów */
+/* Layout: sidebar „konsola” + panel główny; karty projektów w kolorach projektu; szuflada z prawej dla projektu/wątku */
 :root{
   --bg:#F3F5F9; --panel:#FFFFFF; --panel-2:#EAEEF5; --line:#D9DFEA;
   --ink:#16203A; --ink-2:#4A5672; --ink-3:#7A859E;
@@ -12,6 +12,9 @@
   --ok:#2F7D4F; --ok-soft:#E1F1E7; --warn:#A86A00; --warn-soft:#FBEFD6;
   --crit:#B3261E; --crit-soft:#F9E1DE; --wait:#5B4FB0; --wait-soft:#E9E6F7;
   --stars:none; --shadow:0 1px 2px rgba(22,32,58,.06),0 8px 24px rgba(22,32,58,.08);
+  --blue-bg:#DCE8FB;--blue-ink:#1F4FA8;--green-bg:#DDF2E3;--green-ink:#22713F;--orange-bg:#FCE6D3;--orange-ink:#A4501A;
+  --pink-bg:#FADDEA;--pink-ink:#A3245E;--purple-bg:#E9E2FB;--purple-ink:#5B3DB0;--yellow-bg:#FBF0C7;--yellow-ink:#7A5B00;
+  --teal-bg:#D6F1EF;--teal-ink:#0B6D68;--red-bg:#F9DEDD;--red-ink:#A52A26;--slate-bg:#E4E8EF;--slate-ink:#46536B;
   --f-hud:"Chakra Petch","IBM Plex Sans",system-ui,sans-serif;
   --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
@@ -23,7 +26,11 @@
   --ok:#6FCF97; --ok-soft:#14321F; --warn:#F2C14E; --warn-soft:#3A2E10;
   --crit:#FF7A6E; --crit-soft:#3D1715; --wait:#A99BFF; --wait-soft:#241F45;
   --stars:radial-gradient(1px 1px at 12% 18%,#ffffff55 50%,transparent 51%),radial-gradient(1px 1px at 68% 9%,#ffffff40 50%,transparent 51%),radial-gradient(1.5px 1.5px at 84% 42%,#ffffff35 50%,transparent 51%),radial-gradient(1px 1px at 33% 71%,#ffffff40 50%,transparent 51%),radial-gradient(1px 1px at 52% 38%,#ffffff2a 50%,transparent 51%),radial-gradient(1px 1px at 91% 83%,#ffffff40 50%,transparent 51%);
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35); color-scheme:dark}}
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+  --blue-bg:#1B2B4D;--blue-ink:#8DB4FF;--green-bg:#163626;--green-ink:#7FD8A0;--orange-bg:#3D2716;--orange-ink:#F5AE73;
+  --pink-bg:#3C1A2B;--pink-ink:#F38FBE;--purple-bg:#2A2149;--purple-ink:#B8A3FF;--yellow-bg:#3A3112;--yellow-ink:#F0D271;
+  --teal-bg:#133735;--teal-ink:#6FDCD3;--red-bg:#3D1A1A;--red-ink:#FF8E86;--slate-bg:#222C40;--slate-ink:#AAB5CE;
+  color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0A0F1E; --panel:#121A2D; --panel-2:#1A2440; --line:#26314F;
   --ink:#E7ECF6; --ink-2:#AAB5CE; --ink-3:#7381A2;
@@ -31,19 +38,25 @@
   --ok:#6FCF97; --ok-soft:#14321F; --warn:#F2C14E; --warn-soft:#3A2E10;
   --crit:#FF7A6E; --crit-soft:#3D1715; --wait:#A99BFF; --wait-soft:#241F45;
   --stars:radial-gradient(1px 1px at 12% 18%,#ffffff55 50%,transparent 51%),radial-gradient(1px 1px at 68% 9%,#ffffff40 50%,transparent 51%),radial-gradient(1.5px 1.5px at 84% 42%,#ffffff35 50%,transparent 51%),radial-gradient(1px 1px at 33% 71%,#ffffff40 50%,transparent 51%),radial-gradient(1px 1px at 52% 38%,#ffffff2a 50%,transparent 51%),radial-gradient(1px 1px at 91% 83%,#ffffff40 50%,transparent 51%);
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35); color-scheme:dark}
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+  --blue-bg:#1B2B4D;--blue-ink:#8DB4FF;--green-bg:#163626;--green-ink:#7FD8A0;--orange-bg:#3D2716;--orange-ink:#F5AE73;
+  --pink-bg:#3C1A2B;--pink-ink:#F38FBE;--purple-bg:#2A2149;--purple-ink:#B8A3FF;--yellow-bg:#3A3112;--yellow-ink:#F0D271;
+  --teal-bg:#133735;--teal-ink:#6FDCD3;--red-bg:#3D1A1A;--red-ink:#FF8E86;--slate-bg:#222C40;--slate-ink:#AAB5CE;
+  color-scheme:dark}
+.c-blue{--cb:var(--blue-bg);--ci:var(--blue-ink)}.c-green{--cb:var(--green-bg);--ci:var(--green-ink)}.c-orange{--cb:var(--orange-bg);--ci:var(--orange-ink)}
+.c-pink{--cb:var(--pink-bg);--ci:var(--pink-ink)}.c-purple{--cb:var(--purple-bg);--ci:var(--purple-ink)}.c-yellow{--cb:var(--yellow-bg);--ci:var(--yellow-ink)}
+.c-teal{--cb:var(--teal-bg);--ci:var(--teal-ink)}.c-red{--cb:var(--red-bg);--ci:var(--red-ink)}.c-slate{--cb:var(--slate-bg);--ci:var(--slate-ink)}
 html,body{height:100%}
 body{background:var(--stars),var(--bg);background-attachment:fixed;color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5}
 *{box-sizing:border-box}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
-.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100%}
-/* sidebar */
-.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:18px}
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100%}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;padding:0 6px}
 .brand b{font-family:var(--f-hud);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:13px;line-height:1.15;display:block}
-.brand small{font-family:var(--f-mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.04em}
+.brand small{font-family:var(--f-mono);font-size:10.5px;color:var(--ink-3)}
 .radar{width:34px;height:34px;flex:none}
 .radar .sweep{transform-origin:17px 17px;animation:sweep 4s linear infinite}
 @keyframes sweep{to{transform:rotate(360deg)}}
@@ -55,184 +68,216 @@ button{cursor:pointer}
 .nav[aria-current="true"]{background:var(--accent-soft);color:var(--ink);font-weight:600}
 .nav .cnt{margin-left:auto;font-family:var(--f-mono);font-size:11px;color:var(--ink-3)}
 .nav .cnt.hot{color:var(--crit)}
-.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.sw{width:10px;height:10px;border-radius:3px;flex:none;background:var(--ci);display:inline-block}
 .side .foot{margin-top:auto;font-size:11.5px;color:var(--ink-3);padding:0 8px}
-/* main */
 .main{min-width:0;padding-block:18px 60px;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
 .topbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:22px}
-.search{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--ink-3)}
+.search{flex:1 1 240px;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--ink-3)}
 .search input{border:0;background:none;outline:none;flex:1;min-width:0;color:var(--ink)}
 kbd{font-family:var(--f-mono);font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;color:var(--ink-3)}
-.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 13px;font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 13px;font-weight:500;white-space:nowrap}
 .btn:hover{border-color:var(--ink-3)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn.ghost{background:none}
+.btn.sm{padding:4px 9px;font-size:12.5px;border-radius:8px}
+.btn.danger{color:var(--crit)}
+.plus{border:1px dashed var(--line);background:none;border-radius:8px;width:26px;height:26px;display:inline-grid;place-items:center;color:var(--ink-2);font-size:16px;line-height:1;flex:none}
+.plus:hover{border-color:var(--accent);color:var(--accent)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
 .seg button{border:0;background:none;padding:7px 10px;font-size:12.5px;color:var(--ink-2)}
 .seg button[aria-pressed="true"]{background:var(--panel-2);color:var(--ink);font-weight:600}
 .eyebrow{font-family:var(--f-hud);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
-h1{font-family:var(--f-hud);font-weight:600;font-size:28px;letter-spacing:.01em;margin:4px 0 4px;text-wrap:balance}
+h1{font-family:var(--f-hud);font-weight:600;font-size:28px;margin:4px 0 4px;text-wrap:balance}
 h2{font-family:var(--f-hud);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin:0;display:flex;align-items:center;gap:8px}
 h2 .n{font-family:var(--f-mono);letter-spacing:0;color:var(--ink-3);font-weight:400}
-.sub{color:var(--ink-2);margin:0 0 20px;max-width:70ch}
+.sechead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sechead .sp{flex:1}
+.sub{color:var(--ink-2);margin:0 0 20px;max-width:72ch}
 .demo{display:inline-block;font-family:var(--f-mono);font-size:11px;padding:2px 8px;border-radius:999px;background:var(--warn-soft);color:var(--warn);margin-left:8px;vertical-align:middle}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
 .grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
-.stack{display:flex;flex-direction:column;gap:18px}
+.stack{display:flex;flex-direction:column;gap:18px;min-width:0}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left}
+button.stat:hover{border-color:var(--ink-3)}
 .stat .v{font-family:var(--f-hud);font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
 .stat .l{font-size:12px;color:var(--ink-2)}
-.stat.crit .v{color:var(--crit)} .stat.warn .v{color:var(--warn)} .stat.wait .v{color:var(--wait)}
-/* horizon */
-.hz{display:flex;flex-direction:column;gap:6px}
-.hzhead{display:flex;align-items:center;gap:10px;margin:14px 0 4px}
+.stat.crit .v{color:var(--crit)} .stat.ok .v{color:var(--ok)} .stat.wait .v{color:var(--wait)} .stat.warn .v{color:var(--warn)}
+.hzhead{display:flex;align-items:center;gap:10px;margin:16px 0 4px}
 .hzhead:first-child{margin-top:0}
 .hzhead .bar{height:1px;flex:1;background:var(--line)}
-.row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 10px;border-radius:10px;border:1px solid transparent}
+.row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 10px;border-radius:10px;transition:background .2s}
 .row:hover{background:var(--panel-2)}
 .row .t{min-width:0}
-.row .t .title{font-weight:500}
-.row .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:3px;font-size:12px;color:var(--ink-3)}
-.row.done .title{text-decoration:line-through;color:var(--ink-3)}
+.row .title{font-weight:500;background:none;border:0;padding:0;text-align:left;cursor:pointer;background-image:linear-gradient(currentColor,currentColor);background-size:0 1.5px;background-repeat:no-repeat;background-position:0 55%;transition:background-size .35s ease,color .2s}
+.row .title:hover{color:var(--accent)}
+.row.done .title{background-size:100% 1.5px;color:var(--ink-3)}
+.row.done{opacity:.8}
+.row .meta{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:4px;font-size:12px;color:var(--ink-3)}
+.undo{font-size:11.5px;color:var(--accent);background:none;border:0;padding:0;text-decoration:underline}
 .when{font-family:var(--f-mono);font-size:12px;color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
 .when.late{color:var(--crit);font-weight:500}
-.chk{appearance:none;width:18px;height:18px;border:1.5px solid var(--ink-3);border-radius:5px;margin:2px 0 0;display:grid;place-content:center;background:var(--panel)}
-.chk:checked{background:var(--accent);border-color:var(--accent)}
-.chk:checked::after{content:"";width:8px;height:4px;border-left:2px solid var(--accent-ink);border-bottom:2px solid var(--accent-ink);transform:rotate(-45deg) translate(1px,-1px)}
-.chip{display:inline-flex;align-items:center;gap:5px;font-family:var(--f-mono);font-size:11px;padding:1px 7px;border-radius:6px;background:var(--panel-2);color:var(--ink-2);white-space:nowrap}
-.chip .dot{width:7px;height:7px}
+.chk{appearance:none;width:18px;height:18px;border:1.5px solid var(--ink-3);border-radius:5px;margin:2px 0 0;display:grid;place-content:center;background:var(--panel);cursor:pointer}
+.chk:checked{background:var(--ok);border-color:var(--ok)}
+.chk:checked::after{content:"";width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.crumb{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;padding:1px 7px;border-radius:6px;background:var(--cb,var(--panel-2));color:var(--ci,var(--ink-2));white-space:nowrap;border:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+button.crumb:hover{filter:brightness(.97);text-decoration:underline}
+.sep{color:var(--ink-3);font-size:11px}
+.tag{font-family:var(--f-mono);font-size:10.5px;padding:1px 6px;border-radius:5px;border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+.tag.pap{border-color:transparent;background:var(--warn-soft);color:var(--warn)}
+.tag.ter{border-color:transparent;background:var(--crit-soft);color:var(--crit)}
 .who{font-size:12px;color:var(--ink-2)}
-.prio{width:7px;height:7px;border-radius:50%;display:inline-block}
-.prio.p1{background:var(--crit)} .prio.p2{background:var(--warn)} .prio.p3{background:var(--line)}
+.prio{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:3px;vertical-align:middle}
+.prio.p1{background:var(--crit)} .prio.p2{background:var(--warn)} .prio.p3{display:none}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
 .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.s-toku{background:var(--accent-soft);color:var(--accent)}
-.s-klient{background:var(--wait-soft);color:var(--wait)}
-.s-zespol{background:var(--warn-soft);color:var(--warn)}
-.s-zrobic{background:var(--panel-2);color:var(--ink-2)}
-.s-wstrz{background:var(--panel-2);color:var(--ink-3)}
-.s-ok{background:var(--ok-soft);color:var(--ok)}
-.s-analiza{background:var(--accent-soft);color:var(--accent)}
-/* waiting */
-.wait{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.s-todo{background:var(--panel-2);color:var(--ink-2)} .s-mine{background:var(--accent-soft);color:var(--accent)}
+.s-prog{background:var(--blue-bg);color:var(--blue-ink)} .s-client{background:var(--wait-soft);color:var(--wait)}
+.s-team{background:var(--warn-soft);color:var(--warn)} .s-test{background:var(--teal-bg);color:var(--teal-ink)}
+.s-deploy{background:var(--pink-bg);color:var(--pink-ink)} .s-pause{background:var(--panel-2);color:var(--ink-3)} .s-done{background:var(--ok-soft);color:var(--ok)}
+.wait{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:10px 4px;border-bottom:1px solid var(--line)}
 .wait:last-child{border-bottom:0}
-.wait .who2{font-weight:600}
-.wait .what{grid-column:1/2;font-size:12.5px;color:var(--ink-2)}
-.age{font-family:var(--f-mono);font-size:12px;font-weight:500;padding:2px 8px;border-radius:999px;align-self:start;font-variant-numeric:tabular-nums}
+.wait .what{grid-column:1/3;font-size:12.5px;color:var(--ink-2)}
+.age{font-family:var(--f-mono);font-size:12px;font-weight:500;padding:2px 8px;border-radius:999px;align-self:start;font-variant-numeric:tabular-nums;white-space:nowrap}
 .age.a1{background:var(--ok-soft);color:var(--ok)} .age.a2{background:var(--warn-soft);color:var(--warn)} .age.a3{background:var(--crit-soft);color:var(--crit)}
-.lost{padding:10px 4px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.lost{padding:10px 4px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:3px}
 .lost:last-child{border-bottom:0}
 .lost .why{font-size:12px;color:var(--crit)}
 .linkish{background:none;border:0;padding:0;color:var(--ink);font-weight:600;text-align:left}
 .linkish:hover{color:var(--accent)}
-/* client */
-.clienthead{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
-.facts{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 18px}
-.facts b{font-weight:600;color:var(--ink)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 15px;display:flex;flex-direction:column;gap:9px;text-align:left;width:100%}
-.card:hover{border-color:var(--ink-3);box-shadow:var(--shadow)}
-.card .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.card .code{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-3)}
-.card .name{font-weight:600;font-size:15px;line-height:1.3}
-.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;font-size:12.5px}
-.kv dt{font-family:var(--f-hud);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);padding-top:2px}
-.kv dd{margin:0;color:var(--ink-2)}
+.clienthead{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+.section{margin-top:26px}
+/* timeline */
+.tlwrap{position:relative}
+.tl{display:flex;overflow-x:auto;scroll-behavior:smooth;padding:8px 2px 6px;scrollbar-width:thin}
+.tl .day{flex:0 0 172px;position:relative;padding:20px 12px 4px 0;border-top:2px solid var(--line)}
+.tl .day::before{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;border-radius:50%;background:var(--ink-3);border:2px solid var(--panel)}
+.tl .day.today{border-top-color:var(--accent)} .tl .day.today::before{background:var(--accent)}
+.tl .day.late::before{background:var(--crit)}
+.tl .d{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-2);display:block;margin-bottom:4px}
+.tl .it{display:block;font-size:12.5px;padding:3px 7px;border-radius:6px;margin-bottom:4px;background:var(--cb,var(--panel-2));color:var(--ci,var(--ink));border:0;text-align:left;width:100%}
+.tlnav{display:flex;gap:6px}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:12px 14px 10px;background:var(--cb,transparent)}
+.card .hd .nm{font-weight:600;font-size:15px;line-height:1.3;color:var(--ci,var(--ink));background:none;border:0;padding:0;text-align:left}
+.card .hd .nm:hover{text-decoration:underline}
+.card .code{font-family:var(--f-mono);font-size:11px;color:var(--ci,var(--ink-3));opacity:.85;display:block}
+.card .bd{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.card.proj{border-color:color-mix(in srgb,var(--ci) 35%,var(--line))}
 .upd{background:var(--panel-2);border-radius:10px;padding:9px 11px;font-size:12.5px;color:var(--ink-2)}
 .upd .d{font-family:var(--f-mono);font-size:11px;color:var(--accent);display:block;margin-bottom:2px}
-.card .foot{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--ink-3);margin-top:auto}
-.prog{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono)}
-.prog i{display:block;width:54px;height:4px;border-radius:2px;background:var(--panel-2);overflow:hidden}
-.prog i b{display:block;height:100%;background:var(--accent)}
-.project{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
-.project .phead{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
-.ptag{font-family:var(--f-hud);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
-.project .pname{font-family:var(--f-hud);font-size:19px;font-weight:600}
-.pgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
-.mini{display:flex;flex-direction:column;gap:6px}
-.minirow{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:10px;background:var(--bg);width:100%;text-align:left}
+.prev{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--ink-3)}
+.prev span b{font-family:var(--f-mono);font-weight:500;margin-right:6px}
+.card .ft{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 14px;border-top:1px solid var(--line);margin-top:auto}
+.card .ft .sp{flex:1}
+.inner{display:flex;flex-direction:column;gap:4px}
+.minirow{display:flex;align-items:center;gap:8px;padding:6px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);width:100%;text-align:left;font-size:13px}
 .minirow:hover{border-color:var(--ink-3)}
-.minirow .nm{flex:1;min-width:0;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.section{margin-top:26px}
-.section > h2{margin-bottom:10px}
-.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.list{display:flex;flex-direction:column}
+.minirow .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .list .li{display:flex;gap:10px;align-items:baseline;padding:8px 2px;border-bottom:1px solid var(--line);font-size:13px}
 .list .li:last-child{border-bottom:0}
 .list .li .x{flex:1;min-width:0}
-.empty{border:1.5px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--ink-2)}
-/* timeline (kluczowe daty) */
-.tl{display:flex;gap:0;overflow-x:auto;padding:6px 2px 4px}
-.tl .ev{flex:0 0 150px;position:relative;padding:18px 10px 0 0;border-top:2px solid var(--line)}
-.tl .ev::before{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--panel)}
-.tl .ev.crit::before{background:var(--crit)}
-.tl .ev .d{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-2)}
-.tl .ev .x{font-size:12.5px;font-weight:500}
-/* drawer */
+.rule{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-3)}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--ink-2)}
+.muted{color:var(--ink-3);font-size:12.5px}
+details.fold{margin-top:16px}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.sumbtn{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-hud);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+/* week / calendar */
+.week{display:grid;grid-template-columns:repeat(7,minmax(130px,1fr));gap:8px;overflow-x:auto;padding-bottom:4px}
+.wcol{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:180px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.wcol.today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.wcol.we{background:var(--panel-2)}
+.wcol .wd{font-family:var(--f-hud);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);display:flex;justify-content:space-between}
+.chipbtn{display:block;width:100%;text-align:left;font-size:12px;padding:4px 7px;border-radius:7px;border:0;background:var(--cb,var(--panel-2));color:var(--ci,var(--ink));line-height:1.3}
+.chipbtn.done{text-decoration:line-through;opacity:.6}
+.chipbtn .ctx{display:block;font-size:10.5px;opacity:.8}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.cal .h{font-family:var(--f-hud);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);padding:8px;border-bottom:1px solid var(--line);background:var(--panel-2)}
+.cal .c{min-height:104px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.cal .c:nth-child(7n){border-right:0}
+.cal .c.out{background:var(--bg);opacity:.6}
+.cal .c.today{box-shadow:inset 0 0 0 2px var(--accent)}
+.cal .num{font-family:var(--f-mono);font-size:12px;color:var(--ink-2)}
+.cal .more{font-size:11px;color:var(--ink-3)}
+/* tables */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-family:var(--f-hud);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:600;background:var(--panel-2)}
+tr:last-child td{border-bottom:0}
+td input,td select{padding:5px 8px;border-radius:7px}
+td.num input{width:70px;text-align:center;font-family:var(--f-mono)}
+.x-btn{border:0;background:none;color:var(--ink-3);font-size:15px;padding:2px 6px;border-radius:6px}
+.x-btn:hover{color:var(--crit);background:var(--crit-soft)}
+textarea,input[type=text],input[type=date],input[type=number],input[type=url],select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
+textarea{min-height:70px;resize:vertical}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--ink-2);min-width:0}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.formgrid .full{grid-column:1/-1}
+.formrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.formrow > input,.formrow > select{flex:1 1 150px}
+/* drawer & modal */
 .scrim{position:fixed;inset:0;background:rgba(5,10,25,.38);z-index:30}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--panel);border-left:1px solid var(--line);z-index:31;overflow:auto;box-shadow:var(--shadow);padding:20px max(22px,env(safe-area-inset-right,0px)) 40px 22px;padding-top:max(20px,env(safe-area-inset-top,0px))}
-.drawer .close{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));border:1px solid var(--line);background:var(--panel);border-radius:8px;width:32px;height:32px}
-.drawer h3{font-family:var(--f-hud);font-size:22px;margin:4px 40px 8px 0;font-weight:600}
-.dsec{margin-top:20px}
-.dsec > h2{margin-bottom:8px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(620px,100%);background:var(--panel);border-left:1px solid var(--line);z-index:31;overflow:auto;box-shadow:var(--shadow);padding:0 0 40px}
+.drawer .dhd{padding:max(18px,env(safe-area-inset-top,0px)) max(22px,env(safe-area-inset-right,0px)) 16px 22px;background:var(--cb,var(--panel-2))}
+.drawer .dhd input.title{font-family:var(--f-hud);font-size:22px;font-weight:600;background:transparent;border:1px dashed transparent;padding:2px 4px;margin-left:-5px;color:var(--ci,var(--ink))}
+.drawer .dhd input.title:hover,.drawer .dhd input.title:focus{border-color:var(--ci,var(--line))}
+.drawer .dbody{padding:0 max(22px,env(safe-area-inset-right,0px)) 0 22px}
+.close{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));border:1px solid var(--line);background:var(--panel);border-radius:8px;width:32px;height:32px}
+.dsec{margin-top:22px}
+.palette{display:flex;flex-wrap:wrap;gap:6px}
+.palette button{width:24px;height:24px;border-radius:7px;border:2px solid transparent;background:var(--cb)}
+.palette button[aria-pressed="true"]{border-color:var(--ci)}
 .lastbox{background:var(--accent-soft);border-radius:12px;padding:12px 14px}
 .lastbox .d{font-family:var(--f-mono);font-size:12px;color:var(--accent);font-weight:500}
 .lastbox p{margin:4px 0 0}
-.addupd{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-textarea,input[type=text],select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
-textarea{min-height:76px;resize:vertical}
-.formrow{display:flex;flex-wrap:wrap;gap:8px}
-.formrow > *{flex:1 1 160px}
 .arch{border-left:2px solid var(--line);margin-left:6px;padding-left:16px;display:flex;flex-direction:column;gap:12px}
 .arch .e{position:relative}
 .arch .e::before{content:"";position:absolute;left:-22px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--panel);border:2px solid var(--ink-3)}
 .arch .e .d{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-3)}
 .arch .e p{margin:2px 0 0;color:var(--ink-2);font-size:13px}
-details summary{cursor:pointer;list-style:none}
-details summary::-webkit-details-marker{display:none}
-.sumbtn{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-hud);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 .links a{font-size:12.5px;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:4px 9px}
-.links a:hover{border-color:var(--accent)}
-/* modal */
-.modal{position:fixed;inset:0;display:grid;place-items:center;z-index:40;padding:16px}
-.modal .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;width:min(720px,100%);max-height:90vh;overflow:auto;padding:20px;box-shadow:var(--shadow)}
-.modal pre{font-family:var(--f-mono);font-size:12px}
+.modal{position:fixed;inset:0;display:grid;place-items:center;z-index:40;padding:16px;pointer-events:none}
+.modal .box{pointer-events:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;width:min(680px,100%);max-height:92vh;overflow:auto;padding:20px;box-shadow:var(--shadow)}
+.modal h3{font-family:var(--f-hud);font-size:20px;margin:4px 0 12px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 12px}
+.steps div{background:var(--panel-2);border-radius:10px;padding:9px 10px;font-size:12.5px}
+.steps b{font-family:var(--f-mono);color:var(--accent);display:block}
 .diff{display:flex;flex-direction:column;gap:6px;margin:10px 0}
 .diff .dl{display:flex;gap:10px;align-items:baseline;font-size:13px;padding:7px 10px;border-radius:9px;background:var(--panel-2)}
 .diff .dl b{font-family:var(--f-mono);font-size:11px;min-width:84px}
-.diff .add b{color:var(--ok)} .diff .done b{color:var(--accent)} .diff .chg b{color:var(--warn)} .diff .arc b{color:var(--ink-3)}
-/* table */
-.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
-table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px}
-th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-family:var(--f-hud);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:600;background:var(--panel-2)}
-td.num{font-family:var(--f-mono);text-align:center;font-variant-numeric:tabular-nums}
-td.num.hi{color:var(--accent);font-weight:600}
-tr:last-child td{border-bottom:0}
-.rule{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-3)}
-.tpl{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;margin:8px 0}
-.krys{white-space:pre-wrap;font-family:var(--f-body);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.6}
-/* toast / notif */
+.diff .add b{color:var(--ok)} .diff .dn b{color:var(--accent)} .diff .chg b{color:var(--warn)} .diff .arc b{color:var(--ink-3)}
+.menu{position:fixed;z-index:45;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:6px;display:flex;flex-direction:column;min-width:220px}
+.menu button{border:0;background:none;text-align:left;padding:8px 10px;border-radius:8px}
+.menu button:hover{background:var(--panel-2)}
+.menu small{display:block;color:var(--ink-3);font-size:11.5px}
 .notif{position:fixed;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));width:min(360px,calc(100% - 28px));background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px 14px;z-index:50;display:flex;gap:11px}
 .notif .ic{width:34px;height:34px;border-radius:8px;background:var(--accent);display:grid;place-items:center;flex:none}
 .notif .tt{font-weight:600;font-size:13px}
 .notif .bd{font-size:12.5px;color:var(--ink-2)}
-.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;z-index:60;font-size:13px}
-.settings{display:flex;flex-direction:column;gap:10px}
+.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;z-index:60;font-size:13px;display:flex;gap:12px;align-items:center}
+.toast button{background:none;border:0;color:var(--accent);font-weight:600;padding:0}
 .toggle{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:10px}
 .toggle input{margin-top:3px;accent-color:var(--accent)}
 .toggle small{display:block;color:var(--ink-3)}
-@media (max-width:980px){.grid2,.pgrid,.cols3{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.krys{white-space:pre-wrap;font-family:var(--f-body);font-size:13.5px;line-height:1.6;min-height:420px}
+@media (max-width:1050px){.grid2,.cols2{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){
   .app{grid-template-columns:minmax(0,1fr)}
-  .side{position:static;height:auto;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:10px;padding:10px max(16px,env(safe-area-inset-left,0px));border-right:0;border-bottom:1px solid var(--line)}
+  .side{position:static;height:auto;flex-direction:row;overflow-x:auto;gap:10px;padding:10px max(16px,env(safe-area-inset-left,0px));border-right:0;border-bottom:1px solid var(--line)}
   .side .navgroup{flex-direction:row;flex:none}
   .side .navlabel,.side .foot,.brand small{display:none}
   .nav{width:auto;white-space:nowrap}
   .main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
   h1{font-size:23px}
+  .formgrid,.steps{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 
@@ -244,502 +289,714 @@ tr:last-child td{border-bottom:0}
         <circle cx="17" cy="17" r="10" fill="none" stroke="currentColor" stroke-opacity=".25"/>
         <circle cx="17" cy="17" r="4.5" fill="none" stroke="currentColor" stroke-opacity=".2"/>
         <g class="sweep"><path d="M17 17 L17 1.5 A15.5 15.5 0 0 1 30.4 9.2 Z" fill="var(--accent)" fill-opacity=".35"/><line x1="17" y1="17" x2="17" y2="1.5" stroke="var(--accent)" stroke-width="1.5"/></g>
-        <circle cx="25" cy="11" r="1.8" fill="var(--accent)"/>
-        <circle cx="17" cy="17" r="1.6" fill="currentColor"/>
+        <circle cx="25" cy="11" r="1.8" fill="var(--accent)"/><circle cx="17" cy="17" r="1.6" fill="currentColor"/>
       </svg>
-      <div><b>Centrum<br>Dowodzenia</b><small>v0.1 · makieta</small></div>
+      <div><b>Centrum<br>Dowodzenia</b><small>makieta v2</small></div>
     </div>
     <div class="navgroup" id="navMain"></div>
     <div class="navgroup" id="navClients"></div>
     <div class="navgroup" id="navTools"></div>
-    <div class="foot">Dane lokalnie na Twoim Macu · kopia na iCloud Drive</div>
+    <div class="foot">Makieta: zmiany zapisują się w tej przeglądarce. W aplikacji — lokalnie na Macu + kopia na iCloud.</div>
   </aside>
-
   <main class="main">
     <div class="topbar">
-      <label class="search" for="q"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg><input id="q" type="text" placeholder="Szukaj wątku, osoby, numeru RM/ADO…"><kbd>⌘K</kbd></label>
-      <button class="btn" id="btnQuick" type="button">＋ Dodaj <kbd>⌘N</kbd></button>
-      <button class="btn primary" id="btnPaste" type="button">Wklej update z Claude</button>
-      <div class="seg" role="group" aria-label="Motyw">
-        <button type="button" data-th="auto">Auto</button><button type="button" data-th="light">Jasny</button><button type="button" data-th="dark">Ciemny</button>
-      </div>
-      <button class="btn ghost" id="btnSettings" type="button" aria-label="Ustawienia">⚙︎</button>
+      <label class="search" for="q"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg><input id="q" type="text" placeholder="Szukaj projektu, wątku, zadania…"><kbd>⌘K</kbd></label>
+      <button class="btn primary" type="button" data-act="addmenu">＋ Dodaj <kbd style="color:inherit;border-color:currentColor">⌘N</kbd></button>
+      <button class="btn" type="button" data-act="paste">Wklej update z Claude</button>
+      <div class="seg" role="group" aria-label="Motyw"><button type="button" data-th="auto">Auto</button><button type="button" data-th="light">Jasny</button><button type="button" data-th="dark">Ciemny</button></div>
+      <button class="btn ghost" type="button" data-act="settings" aria-label="Ustawienia">⚙︎</button>
     </div>
     <div id="view"></div>
   </main>
 </div>
 <div id="layer"></div>
+<div id="layer2"></div>
 
 <script>
 (function(){
-const TODAY = new Date(2026,9,28); // makieta: środa 28.10.2026
-const D = s => { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
-const days = (a,b)=>Math.round((a-b)/86400000);
-const fmt = s => { if(!s) return '—'; const d=D(s); return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0'); };
+/* ================= dates ================= */
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const D=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)};
+const diff=(a,b)=>Math.round((D(a)-D(b))/86400000);
 const DOW=['nd','pn','wt','śr','cz','pt','sb'];
-const fmtD = s => s? DOW[D(s).getDay()]+' '+fmt(s) : '—';
-const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const iso = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const DOWL=['niedziela','poniedziałek','wtorek','środa','czwartek','piątek','sobota'];
+const MON=['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'];
+const fmt=s=>s?pad(D(s).getDate())+'.'+pad(D(s).getMonth()+1):'—';
+const fmtD=s=>s?DOW[D(s).getDay()]+' '+fmt(s):'bez daty';
+const monday=s=>{const d=D(s);const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return iso(d)};
+const HOL=new Set(['2026-11-01','2026-11-11','2026-12-24','2026-12-25','2026-12-26','2027-01-01','2027-01-06','2027-03-28','2027-03-29','2027-05-01','2027-05-03','2027-05-16','2027-05-27','2027-08-15','2027-11-01','2027-11-11','2027-12-24','2027-12-25','2027-12-26']);
+const isWork=s=>{const g=D(s).getDay();return g!==0&&g!==6&&!HOL.has(s)};
+const prevWork=s=>{while(!isWork(s))s=add(s,-1);return s};
+const nextWork=s=>{while(!isWork(s))s=add(s,1);return s};
+const addWork=(s,n)=>{let x=s;let k=0;while(k<n){x=add(x,1);if(isWork(x))k++}return x};
+const lastDay=(y,m)=>iso(new Date(y,m+1,0));
+function occInMonth(r,y,m){
+  if(r.k==='mday'){const ld=D(lastDay(y,m)).getDate();return prevWork(y+'-'+pad(m+1)+'-'+pad(Math.min(r.n,ld)))}
+  if(r.k==='lastw')return prevWork(lastDay(y,m));
+  if(r.k==='firstw')return nextWork(y+'-'+pad(m+1)+'-01');
+  if(r.k==='wbe'){let x=prevWork(lastDay(y,m));let k=0;while(k<r.n){x=add(x,-1);if(isWork(x))k++}return x}
+  return null;
+}
+function nextOcc(r,after){
+  if(r.k==='w'){let x=add(after,1);while(D(x).getDay()!==r.dow)x=add(x,1);return x}
+  const a=D(after);let y=a.getFullYear(),m=a.getMonth();
+  for(let i=0;i<40;i++){
+    let ok=true;
+    if(r.k==='q')ok=((m-(r.m0||0))%3+3)%3===0;
+    if(r.k==='y')ok=m===r.m;
+    if(ok){const c=(r.k==='q'||r.k==='y')?prevWork(y+'-'+pad(m+1)+'-'+pad(Math.min(r.n,D(lastDay(y,m)).getDate()))):occInMonth(r,y,m);if(c&&c>after)return c}
+    m++;if(m>11){m=0;y++}
+  }
+  return null;
+}
+const ruleLabel=r=>!r?'':({mday:`co miesiąc, ${r.n}. dnia`,lastw:'ostatni dzień roboczy miesiąca',firstw:'pierwszy dzień roboczy miesiąca',wbe:`${r.n} dni robocze przed końcem miesiąca`,q:`co kwartał, ${r.n}. dnia`,y:`co roku, ${r.n} ${MON[r.m]}`,w:`co tydzień, ${DOWL[r.dow]}`})[r.k];
 
-const CLIENTS=[
- {id:'ORL',name:'ORLEN',color:'#E2711D',facts:[['Kontakt','Wiola (VITAY), Kamila, Daria (CI), Kamil, Dominika'],['Booking','pn 12:00'],['Narzędzie','Redmine VITAY']]},
- {id:'INEA',name:'INEA',color:'#2F6FDE',facts:[['Kontakt','Jan Mausch (decydent), Krzysztof Krysztofiak, Filip Mizgalski'],['Rytm','weekly wt 12:00 · Janek co 2 tyg.'],['Narzędzie','Azure DevOps'],['Uwaga','freeze PROD cały grudzień']]},
- {id:'PKOU',name:'PKOU',color:'#0E9488',facts:[['Kontakt','Oliwia Wojcieszuk'],['Status','co 2–4 tyg.'],['Narzędzie','Redmine (kliencki + WEW)']]},
- {id:'WIE',name:'Wiener',color:'#C2364B',facts:[['Kontakt','Rafał Błęcki (na Ty), Andrzej Burdzy'],['Status','co 2 tyg.'],['Narzędzie','Redmine (kliencki + WEW)']]},
- {id:'CNK',name:'CNK',color:'#7A859E',facts:[['Zakres','tylko SLA + pojedyncze taski'],['Narzędzie','Redmine + plik SLA']]},
- {id:'OKT',name:'Oktawave',color:'#8B5CF6',facts:[['Status','nowy klient']]}
-];
-const ST={toku:['W toku','s-toku'],klient:['Czekam na klienta','s-klient'],zespol:['Czekam na zespół','s-zespol'],zrobic:['Do zrobienia','s-zrobic'],analiza:['Analiza','s-analiza'],wstrz:['Wstrzymane','s-wstrz'],ok:['Zakończone','s-ok']};
+/* ================= model ================= */
+const PAL=['blue','green','orange','pink','purple','yellow','teal','red','slate'];
+const ST={todo:'Do zrobienia',mine:'Po mojej stronie',prog:'W toku',client:'Czekam na klienta',team:'Czekam na zespół',test:'Testy / akceptacja',deploy:'Do wdrożenia',pause:'Wstrzymane',done:'Zakończone'};
+const uid=()=>'x'+Math.random().toString(36).slice(2,9);
+let S;
+function seed(){
+  const today='2026-10-28';
+  const people=[['me','Wiktoria Nowak','Service Manager (ja)'],['kk','Krystian Kandefer','Backend / Drupal'],['ng','Natalia Gronau','QA / content editor'],['pn','Piotr Nazaruk','Frontend'],['mk','Michał Klimowicz','Backend, wdrożenia'],['rr','Romeo Rego','Backend / CMS'],['pk','Patryk Kilian','Frontend'],['nt','Nina Tymińska','Frontend / analiza'],['dm','Denys Mykhaiskyi','Backend (wsparcie Drupal)'],['zn','Zbigniew Nykiel','Administrator'],['rw','Rafał Wiśniewski','Testy / content editor'],['mj','Michał Jakubowski','Backend, dyżur SLA']].map(p=>({id:p[0],name:p[1],role:p[2]}));
+  const clients=[['ORL','ORLEN','orange'],['INEA','INEA','blue'],['PKOU','PKOU','teal'],['WIE','Wiener','red'],['CNK','CNK','slate'],['OKT','Oktawave','purple']].map(c=>({id:c[0],name:c[1],color:c[2]}));
+  const U=(d,t)=>({d,t});
+  const projects=[
+   {id:'ORL-VITAY',client:'ORL',name:'Obsługa stała VITAY',color:'yellow',status:'prog',since:'2026-10-21',desc:'Ryczałt 45 h/mies., 195 zł/h, niewykorzystane godziny max 3 mies. Kupony, promocje, pushe, banery.',links:[['Redmine VITAY','https://redmine.fabrity.pl/projects/vitay/issues']],updates:[U('2026-10-21','Raport za wrzesień i protokół Q3 wysłane — czekamy na podpisany protokół od Wioli, potem zlecenie FV.')]},
+   {id:'ORL-TD',client:'ORL',name:'TradeDoubler',color:'blue',status:'client',since:'2026-10-21',desc:'Etap 1 rozliczony przez PO, Etap 2 w modelu T&M (Romeo).',links:[['Czat Claude','https://claude.ai/chat/35a5426b-0d7f-4645-a67a-e97f184c6700']],updates:[U('2026-10-21','Etap 1 zrealizowany w sierpniu, PO wysłane — czekamy na podpis. Startuje Etap 2 (REST API) — wykonuje Romeo.'),U('2026-09-30','Oferta rozszerzona o zakres dokumentacji, wysłana do ORLEN-u.'),U('2026-09-12','Ręczne uzupełnienie brakujących transakcji zakończone (Michał).')]},
+   {id:'ORL-CI',client:'ORL',name:'Proces CI/CD',color:'green',status:'team',since:'2026-10-21',desc:'Weryfikacja i konsulting standardu SDLC/CI-CD (Escola). T&M, PO co miesiąc do Darii Materek.',links:[['Czat Claude','https://claude.ai/chat/c6dec4f8-545a-4c94-9b61-5e1cc6f7b7b0']],updates:[U('2026-10-21','Michał działa, czekamy na jego update.')]},
+   {id:'INEA-SPRZ',client:'INEA',name:'Proces sprzedażowy → uproszczenia',color:'pink',status:'prog',since:'2026-10-27',desc:'ADO 88078. Uproszczenie ścieżki zakupowej wg makiet Figma. Wszystko na PROD do końca listopada (freeze w grudniu).',links:[['ADO 88078','https://fabritytfs.visualstudio.com/INEA/_workitems/edit/88078'],['Figma','https://www.figma.com/design/AMGPdmcgUckHo43kY8lkif/'],['Czat Claude','https://claude.ai/chat/8bb3bf80-a139-488c-9c4e-ff2e2d6db75a']],updates:[U('2026-10-27','Status z Jankiem: brak podglądu na STAGE przed urlopem — testujemy u siebie i idziemy dalej. Paczki 1 nie wdrażamy osobno; PROD po powrocie Janka (18–30.11), najlepiej 2 większe wdrożenia.'),U('2026-10-21','Estymacja 168 h (FE 120, BE 2, QA 23, PM 23). FE przejmuje Patryk Kilian.'),U('2026-10-14','Piotr Nazaruk odchodzi do projektu Szczepana — FE przejmuje Patryk.')]}
+  ];
+  const T=(id,client,project,name,status,since,upd,extra={})=>({id,client,project,name,status,since,desc:'',links:[],deadline:null,updates:upd,...extra});
+  const threads=[
+   T('INEA-SPRZ-P1','INEA','INEA-SPRZ','Paczka 1 — testy i poprawki','prog','2026-10-27',[U('2026-10-27','Paczka 1 (menu, strona główna, Hero Banner, formularz zasięgu) na TEST.')],{deadline:'2026-11-10'}),
+   T('INEA-SPRZ-PROD','INEA','INEA-SPRZ','Plan 2 wdrożeń PROD','todo','2026-10-27',[U('2026-10-27','Ryzyko (Nina): formularz zasięgu jest też w konfiguratorze — częściowy PROD może rozwalić ścieżkę zakupową.')],{deadline:'2026-11-13'}),
+   T('INEA-MOBILE','INEA',null,'Zmiany w sprzedaży usług mobilnych (Arnold)','mine','2026-10-27',[U('2026-10-27','Zmiana wymuszona prawnie: weryfikacja tożsamości z Self Install. Cel INEA: 2. połowa listopada. Ryzyko kolizji z 88078.')]),
+   T('INEA-KARIERA','INEA',null,'Strona Kariera (93998)','team','2026-10-27',[U('2026-10-27','Janek akceptuje wycenę z góry. FE 3 MD (Nina). Czekamy na wycenę BE od Krystiana. Realizacja: styczeń 2027.'),U('2026-10-16','Spotkanie przeglądowe Janek + Nina.')]),
+   T('INEA-SSL','INEA',null,'Certyfikat SSL produkcja (93971)','client','2026-10-27',[U('2026-10-27','Janek: cert mailowo, Krzysztofa informować obowiązkowo. Podmiana ~05.11. Krystian i Zbyszek nie mają jeszcze dostępów.'),U('2026-10-16','Incydent przy wymianie certu backend: ~1 h niedostępności.')]),
+   T('INEA-LB','INEA',null,'Podatności load balancera','team','2026-10-14',[U('2026-10-21','Termin dla Critical ok. 27.10. Czekamy na instrukcje Krystiana dla Filipa.')]),
+   T('INEA-AI','INEA',null,'Oświadczenie AI','client','2026-10-01',[U('2026-10-21','Oświadczenie u prawnika INEA, Janek podbija u siebie.')]),
+   T('ORL-MULTI','ORL',null,'Zmiany dla multiportalu (Dominika)','client','2026-10-15',[U('2026-10-21','Rozliczane z budżetu Oli (multiportal). Czekamy na odpowiedź Dominiki.')]),
+   T('ORL-PLUGIN','ORL',null,'Plugin mapowy — większa wycena (Hubert)','client','2026-10-17',[U('2026-10-21','Hubert odesłał odpowiedzi, ale plugin ma być na orlen.pl i multiportalu — muszą to uzgodnić z Dominiką.')]),
+   T('ORL-KAMIL','ORL',null,'Pytanie od Kamila Smolińskiego','client','2026-10-09',[U('2026-10-21','Brak odpowiedzi od Kamila.')]),
+   T('PKOU-PHP','PKOU',null,'Podatności RCE w PHP (CSIRT KNF)','prog','2026-10-21',[U('2026-10-21','Rekomendacja CSIRT KNF. Poprawka i obrazy dockerowe 21–22.10. Zbyszek nieobecny.')]),
+   T('PKOU-HOST','PKOU',null,'Dostęp do serwisu po IP (Host header)','team','2026-10-07',[U('2026-10-14','Serwis odpowiada pod IP:port z pominięciem domeny. Krystian ma zbadać przyczynę.')]),
+   T('PKOU-Q3','PKOU',null,'Rozliczenie nadwyżki Q3 (Zlecenie nr 12)','client','2026-10-21',[U('2026-10-21','Saldo września −51,5 rbh. Część z puli październikowej, reszta zleceniem po 190 zł/h.')]),
+   T('PKOU-WCAG','PKOU',null,'WCAG / Kinaole — pełny audyt','client','2026-09-29',[U('2026-10-21','Czeka na podpisane zamówienie nr 11 i odpowiedzi Rafała Wojdy.')]),
+   T('WIE-PENTEST','WIE',null,'Pentesty modułu ankiet','mine','2026-10-26',[U('2026-10-26','Rafał prosi o testy przez nas z godzin obsługowych. Piotr Neffe: Paweł Polakiewicz (UNUM) przez Jarka Banasiaka, alternatywnie Łukasz Rosłon (Okta).'),U('2026-10-21','Odpowiedź do Rafała: nie robiliśmy pentestów, rekomendujemy zewnętrzną firmę.')]),
+   T('WIE-VIG','WIE',null,'Propozycja współpracy VIG / WordPress','client','2026-10-14',[U('2026-10-21','Etap rozpoznawczy. Preferowany aneks z rozszerzeniem zakresu.')]),
+   T('WIE-DRUPAL','WIE',null,'Aktualizacja Drupala + PHP (168762)','deploy','2026-10-24',[U('2026-10-24','Wdrożenie przesunięte na poniedziałek wieczór.')],{deadline:'2026-11-02'}),
+   T('WIE-WCAG','WIE',null,'WCAG (164952) — wstrzymane','pause','2026-09-01',[U('2026-09-01','Wycena przekazana, temat wstrzymany po stronie klienta.')]),
+   T('CNK-SYNC','CNK',null,'Synchronizacja (166949)','prog','2026-10-24',[U('2026-10-24','Na liście priorytetów Krystiana.')])
+  ];
+  const tasks=[];
+  const tk=(o)=>{const ctx=o.thread?threads.find(t=>t.id===o.thread):null;tasks.push({id:uid(),cat:'task',who:'me',p:3,note:'',done:null,client:o.client||(ctx&&ctx.client)||(o.project&&projects.find(p=>p.id===o.project).client),project:o.project||(ctx&&ctx.project)||null,thread:o.thread||null,...o})};
+  // zadania
+  tk({thread:'INEA-SPRZ-P1',title:'Booking Natalii na testy — rozmowa z Martyną',due:'2026-10-30',p:2});
+  tk({thread:'INEA-SPRZ-P1',title:'Testy paczki 1 na TEST',due:'2026-11-06',who:'ng',p:2,note:'Szczególnie zdarzenia GA (e-commerce) przy formularzu.'});
+  tk({thread:'INEA-SPRZ-P1',title:'Poprawki po testach paczki 1',due:'2026-11-10',who:'pk',p:2});
+  tk({thread:'INEA-SPRZ-PROD',title:'Plan 2 wdrożeń PROD (zakres + daty) — z Niną',due:'2026-11-13',p:2});
+  tk({project:'INEA-SPRZ',title:'BE: proces sprzedażowy',due:'2026-10-30',who:'kk',p:1,note:'Osoba od FE: Patryk Kilian.'});
+  tk({thread:'INEA-MOBILE',title:'Uzupełnić numer ticketu od Arnolda',due:'2026-10-28'});
+  tk({thread:'INEA-MOBILE',title:'Analiza: pomijanie kroków vs copy + wycena',due:'2026-11-06',who:'nt',p:2});
+  tk({thread:'INEA-KARIERA',title:'Wycena BE',due:'2026-10-29',who:'kk',p:2});
+  tk({thread:'INEA-KARIERA',title:'Opis wyceny FE+BE na tasku',due:'2026-10-29',p:2});
+  tk({thread:'INEA-SSL',title:'Mail: Filip + Krzysztof, DW Janek — cert z pełnym łańcuchem',due:'2026-10-28',p:1});
+  tk({thread:'INEA-SSL',title:'Podbić Filipa, jeśli cisza',due:'2026-10-30',p:1});
+  tk({thread:'INEA-SSL',title:'Podmiana certu + weryfikacja łańcucha',due:'2026-11-05',who:'zn',p:1});
+  tk({thread:'INEA-LB',title:'Podatności LB — stan instrukcji dla Filipa',due:'2026-10-27',who:'kk',p:1});
+  tk({client:'INEA',title:'Umowa — termin obowiązywania / aneks',due:'2026-11-13',p:2});
+  tk({client:'INEA',title:'Ustalić, kto odnawia certy TEST (k2it)',due:'2026-11-06',p:2});
+  tk({project:'ORL-TD',title:'Follow-up: podpisane PO za Etap 1',due:'2026-10-28',p:2});
+  tk({project:'ORL-VITAY',title:'Follow-up: podpisany protokół Q3 od Wioli → FV',due:'2026-10-28',p:2});
+  tk({project:'ORL-CI',title:'Zebrać update od Michała',due:'2026-10-28'});
+  tk({thread:'ORL-KAMIL',title:'Przypomnieć się Kamilowi',due:'2026-10-30'});
+  tk({thread:'PKOU-PHP',title:'Sprawdź, jaką mamy wersję PHP',due:'2026-10-28',who:'kk',p:2,note:'https://redmine.fabrity.pl/issues/168799'});
+  tk({thread:'PKOU-PHP',title:'Potwierdzić zastępstwo za Zbyszka (Krzysztof Parasiak)',due:'2026-10-28',p:1});
+  tk({thread:'PKOU-HOST',title:'Analiza, weryfikacja, pytania do klienta',due:'2026-10-30',who:'kk',p:2,note:'https://redmine.fabrity.pl/issues/168739'});
+  tk({thread:'PKOU-Q3',title:'Follow-up: podpis Zlecenia nr 12',due:'2026-10-28',p:2});
+  tk({thread:'PKOU-WCAG',title:'Przypomnienie do Rafała Wojdy',due:'2026-10-30'});
+  tk({client:'PKOU',title:'Wgranie nowego fontu na stronę testową',due:'2026-11-03',who:'kk',note:'https://redmine.fabrity.pl/issues/168633'});
+  tk({client:'PKOU',title:'Wyjaśnić z Olą podział FV 75/25 vs 50/50',due:null});
+  tk({thread:'WIE-PENTEST',title:'Kontakt z Jarkiem Banasiakiem ws. Pawła Polakiewicza',due:'2026-10-28',p:2});
+  tk({thread:'WIE-PENTEST',title:'Wycena pentestów dla Rafała',due:null});
+  tk({thread:'WIE-VIG',title:'Zapytać Piotra Neffe, czy dzwonił do Rafała',due:'2026-10-28'});
+  tk({thread:'WIE-DRUPAL',title:'Aktualizacja Drupala + PHP — wdrożenie',due:'2026-11-02',who:'kk',p:2,note:'Wdrożenie w poniedziałek wieczorem. https://redmine.fabrity.pl/issues/168762'});
+  tk({client:'WIE',title:'Ankiety — zmiana maskowania na halo.compensa.pl',due:'2026-10-28',who:'kk',p:1,note:'Możesz odpisać do Andrzeja bezpośrednio na grupce Wiener x Fabrity na Teamsach. https://redmine.fabrity.pl/issues/168804'});
+  tk({thread:'CNK-SYNC',title:'Synchronizacja',due:'2026-10-28',who:'kk',p:1,note:'https://redmine.fabrity.pl/issues/166949'});
+  // terminy
+  tk({thread:'INEA-SSL',title:'Wygasa certyfikat SSL inea.pl',due:'2026-11-12',cat:'term',p:1,lead:[30,14,7]});
+  tk({client:'INEA',title:'Wygasają certy TEST k2it',due:'2026-12-05',cat:'term',p:2,lead:[30,14,7]});
+  tk({client:'WIE',title:'Koniec wsparcia PHP 8.4',due:'2026-12-31',cat:'term',p:2,lead:[30,14]});
+  // papierologia (cykliczne)
+  const anchor='2026-10-20';
+  const pap=(o)=>{o.cat='pap';o.due=nextOcc(o.recur,anchor);o.lead=o.lead||[2];o.p=o.p||2;tk(o)};
+  pap({client:'ORL',title:'Poprosić zespół o wbicie godzin (RCP)',recur:{k:'wbe',n:3},lead:[1]});
+  pap({project:'ORL-VITAY',title:'Raport miesięczny VITAY + PO do podpisu',recur:{k:'mday',n:10},follow:[['Czekać na podpisane PO → wstawić do SharePointa',3],['Zlecić FV w systemie kosztów',4]],mail:{subj:'VITAY – raport miesięczny i PO za {POPRZEDNI_MIESIĄC} {ROK}',body:'Cześć Wiolu,\nw załączeniu przesyłam raport godzinowy z obsługi VITAY za {POPRZEDNI_MIESIĄC} {ROK} wraz z PO do podpisu. Prosimy o weryfikację i odesłanie podpisanego dokumentu.'}});
+  pap({project:'ORL-VITAY',title:'Raport bieżący dla Wioli',recur:{k:'mday',n:15},mail:{subj:'VITAY – bieżące wykorzystanie godzin, {MIESIĄC} {ROK}',body:'Cześć Wiolu,\nprzesyłam bieżące zestawienie wykorzystania godzin w ramach obsługi VITAY za {MIESIĄC} (stan na [DATA]). Do tej pory wykorzystaliśmy [X] h z dostępnych [Y] h. Szczegółowe zestawienie zadań w załączniku.'}});
+  pap({project:'ORL-VITAY',title:'Mail do Wioli i Kamili — materiały do kuponów i promocji',recur:{k:'mday',n:20},mail:{subj:'Materiały do kuponów i promocji – {NASTĘPNY_MIESIĄC} {ROK_NASTĘPNY}',body:'Cześć Wiolu, cześć Kamilo,\nzbliża się {NASTĘPNY_MIESIĄC}, dlatego prosimy o przesłanie materiałów do kuponów (Wiola) oraz do promocji (Kamila) na ten miesiąc. Dzięki temu przygotujemy definicje w CMS z wyprzedzeniem, a w dniu aktywacji zweryfikujemy dostępność i potwierdzimy to mailowo. Jeśli planujecie także pushe lub banery, dajcie proszę znać przy okazji – uwzględnimy je w planie prac.'}});
+  pap({project:'ORL-VITAY',title:'Protokół kwartalny (26 325 zł netto) do podpisu',recur:{k:'q',n:8,m0:0},follow:[['Podpisany protokół → zlecić FV',5]]});
+  pap({project:'ORL-TD',title:'Raport godzin T&M (Romeo) + PO do klienta',recur:{k:'lastw'},follow:[['Czekać na podpisane PO → SharePoint',3],['Zlecić FV',4]],mail:{subj:'TradeDoubler Etap 2 – raport godzinowy i PO za {MIESIĄC} {ROK}',body:'Cześć,\nw załączeniu przesyłam raport godzinowy z prac nad Etapem 2 integracji TradeDoubler za {MIESIĄC} {ROK} wraz z PO do podpisu.'}});
+  pap({project:'ORL-CI',title:'Rozliczenie godzin do Darii + PO',recur:{k:'lastw'},follow:[['Czekać na podpisane PO → SharePoint',3],['Zlecić FV',4]],mail:{subj:'Proces CI/CD – rozliczenie godzin i PO za {MIESIĄC} {ROK}',body:'Cześć Dario,\nw załączeniu przesyłam rozliczenie godzin za {MIESIĄC} {ROK} wraz z PO do podpisu.'}});
+  pap({client:'INEA',title:'Poprosić zespół o wbicie godzin (RCP)',recur:{k:'wbe',n:3},lead:[1]});
+  pap({client:'INEA',title:'Raporty SLA + Rozwój do Janka',recur:{k:'mday',n:5},follow:[['Faktura po akceptacji raportów',3]],mail:{subj:'INEA | Raporty za {POPRZEDNI_MIESIĄC} {ROK}',body:'Cześć Janku,\nw załączeniu przesyłam raporty za {POPRZEDNI_MIESIĄC} {ROK}:\n1. Raport SLA\n2. Raport Rozwój\nDaj proszę znać, czy wszystko się zgadza.'}});
+  pap({client:'INEA',title:'Nowa iteracja ADO + task „Zarządzanie projektem”',recur:{k:'firstw'},lead:[0]});
+  pap({client:'PKOU',title:'Raport godzinowy dla Oliwii',recur:{k:'mday',n:5}});
+  pap({client:'PKOU',title:'Faktury cykliczne — weryfikacja pliku od księgowości',recur:{k:'mday',n:6}});
+  pap({client:'WIE',title:'Raport godzinowy + stan puli rbh',recur:{k:'mday',n:5}});
+  pap({client:'WIE',title:'Monitoring bezpieczeństwa (Drupal SA, PHP, mimemail)',recur:{k:'mday',n:25},p:3});
+  pap({client:'WIE',title:'Waloryzacja wynagrodzenia (rocznica umowy)',recur:{k:'y',m:9,n:27},lead:[14,2]});
+  const fixed=[['kk','CNK',null,0.5],['kk','PKOU',null,0.5],['kk','WIE',null,0.5],['kk','INEA',null,1],['ng','ORL','ORL-VITAY',0.5]].map(f=>({id:uid(),person:f[0],client:f[1],project:f[2],md:f[3],note:'przykład — uzupełnij'}));
+  const needs=[['ng','INEA','INEA-SPRZ',1,'2026-11-02','Testy paczki 1'],['pk','INEA','INEA-SPRZ',3,'2026-11-02','FE proces sprzedażowy'],['zn','INEA',null,1,'2026-11-02','Podmiana SSL inea.pl (z Krystianem)'],['kk','INEA',null,0.5,'2026-11-02','Podmiana SSL — wsparcie'],['rr','ORL','ORL-TD',null,'2026-11-02','Etap 2 — uzupełnić MD'],['pn','ORL',null,1,'2026-11-09','Plugin mapowy (zgłoszenie Dominiki)'],['ng','ORL','ORL-VITAY',0.5,'2026-11-23','Ostatni tydzień miesiąca — kupony (1 MD zamiast 0,5)']].map(n=>({id:uid(),person:n[0],client:n[1],project:n[2],md:n[3],week:n[4],note:n[5],status:'zebrane'}));
+  return {v:2,today,people,clients,projects,threads,tasks,booking:{fixed,needs}};
+}
+function load(){try{const s=JSON.parse(localStorage.getItem('cd-v2'));if(s&&s.v===2)return s}catch(e){}return null}
+function save(){try{localStorage.setItem('cd-v2',JSON.stringify(S))}catch(e){}}
+S=load()||seed();
+const TODAY=()=>S.today;
+let ui={view:'dzis',client:null,theme:'auto',cal:null,bookView:'client',person:'kk',archTab:'tasks',archClient:''};
+try{ui.theme=localStorage.getItem('cd-theme')||'auto'}catch(e){}
 
-// Projekty = większe wątki (projekt w projekcie)
-const PROJECTS=[
- {id:'INEA-SPRZ',client:'INEA',name:'Proces sprzedażowy → uproszczenia',ref:'ADO 88078',status:'toku',ball:'Zespół — testy paczki 1 (Natalia)',next:'Testy paczki 1 na TEST',nextDate:'2026-11-06',
-  last:{d:'2026-10-27',t:'Weekly + status z Jankiem: brak podglądu na STAGE przed urlopem — testujemy u siebie i idziemy dalej bez jego akceptacji. Paczki 1 nie wdrażamy osobno; PROD po powrocie Janka, najlepiej 2 większe wdrożenia (18–30.11).'},
-  arch:[{d:'2026-10-21',t:'Estymacja 168 h (FE 120, BE 2, QA 23, PM 23). FE przejmuje Patryk Kilian, onboarding przez Ninę. Ryzyko: pula Rozwoju ok. 177 h na paź+lis.'},{d:'2026-10-14',t:'Zmiana wykonawcy FE: Piotr Nazaruk odchodzi do projektu Szczepana, FE przejmuje Patryk.'}],
-  links:[['ADO 88078','https://fabritytfs.visualstudio.com/INEA/_workitems/edit/88078'],['Figma','https://www.figma.com/design/AMGPdmcgUckHo43kY8lkif/'],['Czat Claude','https://claude.ai/chat/8bb3bf80-a139-488c-9c4e-ff2e2d6db75a']],
-  paper:[{t:'Zgłoszenie wdrożeń do Krzysztofa (DW Janek) + placeholdery',due:'2026-11-11',rule:'tydzień przed każdym wdrożeniem'}]},
- {id:'ORL-TD',client:'ORL',name:'TradeDoubler',ref:'Etap 1: PO · Etap 2: T&M',status:'toku',ball:'ORLEN — podpisane PO za Etap 1',next:'Follow-up PO za Etap 1 → FV',nextDate:'2026-10-28',
-  last:{d:'2026-10-21',t:'Etap 1 zrealizowany w sierpniu, PO wysłane — czekamy na podpis. Startuje Etap 2 (docelowa integracja REST API) — wykonuje Romeo, rozliczenie T&M.'},
-  arch:[{d:'2026-09-30',t:'Oferta rozszerzona o zakres dokumentacji, wysłana do ORLEN-u.'}],
-  links:[['Czat Claude','https://claude.ai/chat/35a5426b-0d7f-4645-a67a-e97f184c6700']],
-  paper:[{t:'Raport godzin T&M (Romeo) za październik',due:'2026-11-05',rule:'co miesiąc, 5.'},{t:'Podpisane PO Etap 1 → zlecenie FV',due:'2026-10-28',rule:'jednorazowo'}]},
- {id:'ORL-CI',client:'ORL',name:'Proces CI/CD',ref:'T&M · PO co miesiąc',status:'zespol',ball:'Michał — update',next:'Zebrać update od Michała',nextDate:'2026-10-28',
-  last:{d:'2026-10-21',t:'Michał działa (weryfikacja i konsulting standardu SDLC/CI-CD budowanego przez Escolę). Czekamy na jego update.'},arch:[],
-  links:[['Czat Claude','https://claude.ai/chat/c6dec4f8-545a-4c94-9b61-5e1cc6f7b7b0']],
-  paper:[{t:'Rozliczenie godzin do Darii → PO → FV',due:'2026-11-05',rule:'co miesiąc, 5.'}]},
- {id:'ORL-VITAY',client:'ORL',name:'Obsługa stała VITAY',ref:'ryczałt 45 h/mies.',status:'toku',ball:'Wiola — podpisany protokół Q3',next:'Follow-up protokół Q3 → FV',nextDate:'2026-10-28',
-  last:{d:'2026-10-21',t:'Raport za wrzesień i protokół Q3 wysłane — czekamy na podpisany protokół od Wioli, potem zlecenie FV.'},arch:[],
-  links:[['Redmine VITAY','https://redmine.fabrity.pl/projects/vitay/issues']],
-  paper:[{t:'Raport miesięczny za październik',due:'2026-11-10',rule:'co miesiąc, do 10.'},{t:'Raport bieżący dla Wioli',due:'2026-11-13',rule:'co miesiąc, ok. 15.'},{t:'Mail o materiały do kuponów i promocji (grudzień)',due:'2026-11-20',rule:'co miesiąc, 20.'},{t:'Protokół kwartalny Q4 (26 325 zł netto)',due:'2027-01-08',rule:'co kwartał'}]}
-];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const C=id=>S.clients.find(c=>c.id===id);
+const P=id=>S.projects.find(p=>p.id===id);
+const TH=id=>S.threads.find(t=>t.id===id);
+const ENT=id=>P(id)||TH(id);
+const PER=id=>S.people.find(p=>p.id===id);
+const pname=id=>id==='me'?'Ja':(PER(id)?PER(id).name:id);
+const pill=s=>`<span class="pill s-${s}">${ST[s]}</span>`;
+const isOpen=e=>e.status!=='done'&&e.status!=='pause';
+const colorOf=e=>e.color||(e.project?P(e.project).color:C(e.client).color);
 
-const THREADS=[
- // INEA — wątki w projekcie
- {id:'INEA-SPRZ-P1',client:'INEA',project:'INEA-SPRZ',name:'Paczka 1 — testy i poprawki',status:'toku',ball:'Natalia — testy (GA e-commerce)',next:'Testy paczki 1 na TEST',nextDate:'2026-11-06',last:{d:'2026-10-27',t:'Paczka 1 (menu, strona główna, Hero Banner, formularz zasięgu) na TEST. Booking Natalii do ustalenia z Martyną.'},arch:[],
-  tasks:[{t:'Booking Natalii na testy — rozmowa z Martyną',who:'Ja',due:'2026-10-30',p:2},{t:'Testy paczki 1 na TEST',who:'Natalia',due:'2026-11-06',p:2},{t:'Poprawki po testach paczki 1',who:'Patryk',due:'2026-11-10',p:2}]},
- {id:'INEA-SPRZ-PROD',client:'INEA',project:'INEA-SPRZ',name:'Plan 2 wdrożeń PROD',status:'zrobic',ball:'Ja + Nina',next:'Zakres i daty 2 wdrożeń',nextDate:'2026-11-13',last:{d:'2026-10-27',t:'Ryzyko (Nina): formularz zasięgu jest też we flow produktowym i konfiguratorze — częściowy PROD może rozwalić ścieżkę zakupową.'},arch:[],
-  tasks:[{t:'Plan 2 wdrożeń PROD (zakres + daty)',who:'Ja',due:'2026-11-13',p:2},{t:'STAGE z kompletem zmian do akceptacji Janka',who:'Nina / Patryk',due:'2026-11-18',p:2}]},
- // INEA — samodzielne
- {id:'INEA-MOBILE',client:'INEA',name:'Zmiany w sprzedaży usług mobilnych (Arnold)',status:'analiza',ball:'Nina — analiza',next:'Analiza: pomijanie kroków vs copy + wycena',nextDate:'2026-11-06',last:{d:'2026-10-27',t:'Zmiana wymuszona prawnie: weryfikacja tożsamości z Self Install w sprzedaży mobilnej. Robimy na pewno — pytanie jak. Cel INEA: 2. połowa listopada. Ryzyko kolizji z 88078.'},arch:[],
-  tasks:[{t:'Uzupełnić numer ticketu od Arnolda',who:'Ja',due:'2026-10-28',p:3},{t:'Analiza + wycena + kolizje z 88078',who:'Nina',due:'2026-11-06',p:2},{t:'Sekwencja z 88078 + booking FE',who:'Ja',due:'2026-11-10',p:2}]},
- {id:'INEA-KARIERA',client:'INEA',name:'Strona Kariera',ref:'ADO 93998',status:'zespol',ball:'Krystian — wycena BE',waitSince:'2026-10-27',waitWho:'Krystian',waitWhat:'Wycena BE do Kariery',next:'Opis wyceny FE+BE na tasku',nextDate:'2026-10-29',last:{d:'2026-10-27',t:'Janek akceptuje wycenę z góry. FE 3 MD (Nina, preferowana). Czekamy na wycenę BE. Realizacja realnie styczeń 2027.'},arch:[{d:'2026-10-16',t:'Spotkanie przeglądowe Janek + Nina; FE głównie, BE tylko eRecruiter.'}],
-  tasks:[{t:'Wycena BE',who:'Krystian',due:'2026-10-29',p:2},{t:'Opis wyceny FE+BE na tasku',who:'Ja',due:'2026-10-29',p:2},{t:'Decyzja o wykonawcy FE + booking',who:'Ja',due:'2026-10-30',p:2}]},
- {id:'INEA-SSL',client:'INEA',name:'Certyfikat SSL produkcja',ref:'ADO 93971',status:'klient',ball:'Filip — certyfikat',waitSince:'2026-10-27',waitWho:'Filip Mizgalski',waitWhat:'Cert z pełnym łańcuchem',next:'Mail: Filip + Krzysztof, DW Janek',nextDate:'2026-10-28',last:{d:'2026-10-27',t:'Janek: ten cert mailowo, Krzysztofa informować obowiązkowo, placeholder OK. Krystian i Zbyszek nie mają jeszcze dostępów. Podmiana ~05.11.'},arch:[{d:'2026-10-16',t:'Incydent przy wymianie certu backend: ~1 h niedostępności (PAM/VPN, wolumeny Dockera, brak certu pośredniego).'}],
-  tasks:[{t:'Mail: Filip + Krzysztof, DW Janek',who:'Ja',due:'2026-10-28',p:1},{t:'Podbić Filipa, jeśli cisza',who:'Ja',due:'2026-10-30',p:1},{t:'Spotkanie Krystian + Zbyszek (procedura, dostępy)',who:'Ja',due:'2026-11-02',p:1},{t:'Weryfikacja dostępów',who:'Zbyszek / Krystian',due:'2026-11-04',p:1},{t:'Podmiana certu + weryfikacja łańcucha',who:'Zbyszek',due:'2026-11-05',p:1}]},
- {id:'INEA-DOSTEPY',client:'INEA',name:'Dostępy i uprawnienia',status:'klient',ball:'Krzysztof / Dominik',waitSince:'2026-10-24',waitWho:'Krzysztof, Dominik',waitWhat:'Odpowiedź na maile o dostępy',next:'Lista braków + podbicie maili',nextDate:'2026-10-30',last:{d:'2026-10-27',t:'Maile do Krzysztofa i Dominika wysłane (Krystian, Patryk w DW).'},arch:[],
-  tasks:[{t:'Lista braków + podbicie maili',who:'Krystian, Patryk',due:'2026-10-30',p:1},{t:'Netskope / odnowienie dostępu',who:'Zbyszek',due:'2026-11-02',p:1}]},
- {id:'INEA-LB',client:'INEA',name:'Podatności load balancera',status:'zespol',ball:'Krystian — instrukcje dla Filipa',waitSince:'2026-10-14',waitWho:'Krystian',waitWhat:'Instrukcje do podatności LB',next:'Stan instrukcji dla Filipa',nextDate:'2026-10-28',last:{d:'2026-10-21',t:'Termin dla Critical ok. 27.10. Nie poruszone na Weekly ani na statusie.'},arch:[],
-  tasks:[{t:'Podatności LB — stan instrukcji dla Filipa',who:'Krystian',due:'2026-10-28',p:1}]},
- {id:'INEA-AI',client:'INEA',name:'Oświadczenie AI',status:'klient',ball:'Prawnik INEA',waitSince:'2026-10-01',waitWho:'Bartosz Chęciński (prawnik INEA)',waitWhat:'Oświadczenie AI',next:'Zapytać o status po powrocie Janka',nextDate:'2026-11-18',last:{d:'2026-10-21',t:'Oświadczenie u prawnika INEA, Janek podbija u siebie.'},arch:[],tasks:[]},
- // ORLEN
- {id:'ORL-MULTI',client:'ORL',name:'Zmiany dla multiportalu (Dominika)',status:'klient',ball:'Dominika',waitSince:'2026-10-15',waitWho:'Dominika Zybura-Miszewska',waitWhat:'Odpowiedź ws. zmian w multiportalu',next:'Po odpowiedzi — realizacja (Piotr N. 1 MD)',nextDate:null,last:{d:'2026-10-21',t:'Rozliczane z budżetu Oli (multiportal), nie z ryczałtu VITAY.'},arch:[],tasks:[]},
- {id:'ORL-PLUGIN',client:'ORL',name:'Plugin mapowy — większa wycena (Hubert)',status:'klient',ball:'Hubert ↔ Dominika',waitSince:'2026-10-17',waitWho:'Hubert + Dominika',waitWhat:'Ustalenia orlen.pl vs multiportal',next:'Odpowiedzi do Romeo i Piotra N. → wycena',nextDate:null,last:{d:'2026-10-21',t:'Hubert odesłał odpowiedzi, ale plugin ma być na orlen.pl i multiportalu — muszą to uzgodnić wewnętrznie.'},arch:[],tasks:[]},
- {id:'ORL-KAMIL',client:'ORL',name:'Pytanie od Kamila Smolińskiego',status:'klient',ball:'Kamil',waitSince:'2026-10-09',waitWho:'Kamil Smoliński',waitWhat:'Odpowiedź na pytanie',next:'Przypomnieć się Kamilowi',nextDate:'2026-10-30',last:{d:'2026-10-21',t:'Brak odpowiedzi od Kamila.'},arch:[],tasks:[{t:'Przypomnieć się Kamilowi',who:'Ja',due:'2026-10-30',p:3}]},
- // PKOU
- {id:'PKOU-PHP',client:'PKOU',name:'Podatności RCE w PHP (CSIRT KNF)',ref:'RM 168799',status:'toku',ball:'Fabrity — wersja PHP + termin',next:'Potwierdzić zastępstwo za Zbyszka',nextDate:'2026-10-28',last:{d:'2026-10-21',t:'Rekomendacja CSIRT KNF (DORA). Poprawka i obrazy dockerowe 21–22.10. Zbyszek nieobecny, zastępstwo do potwierdzenia.'},arch:[],
-  tasks:[{t:'Sprawdź, jaką mamy wersję PHP',who:'Krystian',due:'2026-10-28',p:2,rm:'https://redmine.fabrity.pl/issues/168799'},{t:'Potwierdzić zastępstwo (Krzysztof Parasiak)',who:'Ja',due:'2026-10-28',p:1}]},
- {id:'PKOU-HOST',client:'PKOU',name:'Dostęp do serwisu po IP (Host header)',ref:'RM 168739',status:'zespol',ball:'Krystian — analiza',waitSince:'2026-10-07',waitWho:'Krystian',waitWhat:'Analiza nagłówka Host',next:'Analiza, pytania do klienta',nextDate:null,last:{d:'2026-10-14',t:'Zespół Bezpieczeństwa PKOU zgłosił, że serwis odpowiada pod IP:port z pominięciem domeny.'},arch:[],
-  tasks:[{t:'Analiza, weryfikacja, pytania do klienta',who:'Krystian',due:'2026-10-30',p:2,rm:'https://redmine.fabrity.pl/issues/168739'}]},
- {id:'PKOU-FONT',client:'PKOU',name:'Nowy font w całym serwisie',ref:'RM 168633',status:'toku',ball:'Oliwia — potwierdzenie w RM',next:'Wgranie fontu na STAGE',nextDate:'2026-11-03',last:{d:'2026-10-21',t:'Oliwia potwierdziła na statusie realizację w całym serwisie (maks. 1 h).'},arch:[],
-  tasks:[{t:'Wgranie nowego fontu na stronę testową',who:'Krystian',due:'2026-11-03',p:3,rm:'https://redmine.fabrity.pl/issues/168633'}]},
- {id:'PKOU-Q3',client:'PKOU',name:'Rozliczenie nadwyżki Q3 (Zlecenie nr 12)',status:'klient',ball:'PKOU — podpis zamówienia',waitSince:'2026-10-21',waitWho:'PKOU (Oliwia)',waitWhat:'Podpis Zlecenia nr 12',next:'Follow-up podpisu',nextDate:'2026-10-28',last:{d:'2026-10-21',t:'Saldo września −51,5 rbh. Część z puli październikowej, reszta zleceniem po 190 zł/h. Do wyjaśnienia z Olą podział FV.'},arch:[],tasks:[{t:'Follow-up: podpis Zlecenia nr 12',who:'Ja',due:'2026-10-28',p:2}]},
- {id:'PKOU-WCAG',client:'PKOU',name:'WCAG / Kinaole — pełny audyt',status:'klient',ball:'Rafał Wojda',waitSince:'2026-09-29',waitWho:'Rafał Wojda',waitWhat:'Odpowiedzi + podpisane zamówienie nr 11',next:'Przypomnienie do Rafała',nextDate:'2026-10-30',last:{d:'2026-10-21',t:'Prośba nr 2 czeka na podpisane zamówienie i odpowiedzi Rafała, który długo nie odpowiada.'},arch:[],tasks:[{t:'Przypomnienie do Rafała Wojdy',who:'Ja',due:'2026-10-30',p:3}]},
- // Wiener
- {id:'WIE-PENTEST',client:'WIE',name:'Pentesty modułu ankiet',ref:'RM 168801',status:'toku',ball:'Ja → potem Jarek Banasiak',next:'Kontakt z Jarkiem ws. Pawła Polakiewicza',nextDate:'2026-10-28',last:{d:'2026-10-26',t:'Rafał poprosił o testy przez nas, rozliczone z godzin obsługowych. Piotr Neffe: Paweł Polakiewicz (UNUM) przez Jarka Banasiaka, alternatywnie Łukasz Rosłon z Okta. Wiadomość do Jarka przygotowana.'},
-  arch:[{d:'2026-10-21',t:'Odpowiedź do Rafała: nie robiliśmy pentestów, rekomendujemy zlecenie zewnętrznej firmie.'}],
-  links:[['Czat Claude','https://claude.ai/chat/c05d3ea0-2948-4110-b827-111e51fe5a73']],
-  tasks:[{t:'Kontakt z Jarkiem Banasiakiem',who:'Ja',due:'2026-10-28',p:2},{t:'Wycena pentestów dla Rafała',who:'Ja',due:null,p:3}]},
- {id:'WIE-VIG',client:'WIE',name:'Propozycja współpracy VIG / WordPress',status:'klient',ball:'Wiener / Piotr Neffe',waitSince:'2026-10-14',waitWho:'Piotr Neffe → Rafał',waitWhat:'Telefon do Rafała ws. VIG',next:'Zapytać Piotra w środę',nextDate:'2026-10-28',last:{d:'2026-10-21',t:'Etap rozpoznawczy. Preferowany aneks z rozszerzeniem zakresu; potrzebny audyt. Ryzyko: obłożenie Krystiana.'},arch:[],tasks:[{t:'Zapytać Piotra Neffe, czy dzwonił do Rafała',who:'Ja',due:'2026-10-28',p:3}]},
- {id:'WIE-ANKIETY',client:'WIE',name:'Ankiety — maskowanie halo.compensa.pl',ref:'RM 168804',status:'toku',ball:'Krystian',next:'Zmiana maskowania',nextDate:'2026-10-28',last:{d:'2026-10-24',t:'Krystian może odpisać Andrzejowi bezpośrednio na grupce Wiener x Fabrity.'},arch:[],
-  tasks:[{t:'Zmiana maskowania na halo.compensa.pl',who:'Krystian',due:'2026-10-28',p:1,rm:'https://redmine.fabrity.pl/issues/168804',note:'Możesz odpisać do Andrzeja bezpośrednio na grupce Wiener x Fabrity na Teamsach.'}]},
- {id:'WIE-DRUPAL',client:'WIE',name:'Aktualizacja Drupala + PHP',ref:'RM 168762',status:'toku',ball:'Krystian — wdrożenie',next:'Wdrożenie poniedziałek wieczór',nextDate:'2026-11-02',last:{d:'2026-10-24',t:'Termin klienta niewykonalny — wdrożenie przesunięte na poniedziałek wieczór.'},arch:[],
-  tasks:[{t:'Aktualizacja Drupala + PHP — wdrożenie',who:'Krystian',due:'2026-11-02',p:2,rm:'https://redmine.fabrity.pl/issues/168762',note:'Wdrożenie w poniedziałek wieczorem.'}]},
- {id:'WIE-DORA',client:'WIE',name:'DORA',ref:'RM 164151',status:'toku',ball:'Krystian',next:'Silne hasła, dostęp dla Compensy',nextDate:'2026-11-09',last:{d:'2026-10-21',t:'Część wymagań przekazana Krystianowi, reszta wstrzymana.'},arch:[],
-  tasks:[{t:'DORA',who:'Krystian',due:'2026-11-09',p:3,rm:'https://redmine.fabrity.pl/issues/164151'}]},
- // CNK
- {id:'CNK-SYNC',client:'CNK',name:'Synchronizacja',ref:'RM 166949',status:'toku',ball:'Krystian',next:'Synchronizacja',nextDate:'2026-10-28',last:{d:'2026-10-24',t:'Na liście priorytetów Krystiana na dziś.'},arch:[],
-  tasks:[{t:'Synchronizacja',who:'Krystian',due:'2026-10-28',p:1,rm:'https://redmine.fabrity.pl/issues/166949'}]}
-];
-PROJECTS.forEach(p=>{p.tasks=p.tasks||[]});
-THREADS.forEach(t=>{t.tasks=(t.tasks||[]).map(x=>({...x,done:false}));t.arch=t.arch||[];t.links=t.links||[]});
+/* ================= rendering helpers ================= */
+function crumbs(t){
+  const c=C(t.client);let h=`<span class="crumb c-${c.color}"><span class="sw"></span>${esc(c.name)}</span>`;
+  if(t.project){const p=P(t.project);if(p)h+=`<span class="sep">›</span><button type="button" class="crumb c-${p.color}" data-open="${p.id}">${esc(p.name)}</button>`}
+  if(t.thread){const th=TH(t.thread);if(th)h+=`<span class="sep">›</span><button type="button" class="crumb" data-open="${th.id}">${esc(th.name)}</button>`}
+  if(!t.project&&!t.thread)h+=`<span class="sep">›</span><span class="crumb">luźne</span>`;
+  return h;
+}
+function taskRow(t,opts={}){
+  const late=!t.done&&t.due&&t.due<TODAY();
+  return `<div class="row ${t.done?'done':''}">
+    <input class="chk" type="checkbox" data-done="${t.id}" ${t.done?'checked':''} aria-label="${t.done?'Cofnij wykonanie':'Oznacz jako zrobione'}">
+    <div class="t"><button type="button" class="title" data-task="${t.id}"><span class="prio p${t.p}"></span>${esc(t.title)}</button>
+      <div class="meta">${opts.noCtx?'':crumbs(t)}${t.cat==='pap'?`<span class="tag pap">papierologia${t.recur?' ↻':''}</span>`:''}${t.cat==='term'?'<span class="tag ter">termin</span>':''}${t.who!=='me'?`<span class="who">→ ${esc(pname(t.who))}</span>`:''}${t.after?`<span class="muted">po: ${esc(t.after)}</span>`:''}${t.done?`<button type="button" class="undo" data-done="${t.id}">cofnij</button>`:''}</div></div>
+    <span class="when ${late?'late':''}">${t.done?'✓ '+fmt(t.done):fmtD(t.due)}</span></div>`;
+}
+const open=()=>S.tasks.filter(t=>!t.done);
+function lastUpd(e){return e.updates[0]}
+function lostReason(e){
+  const lu=lastUpd(e);const n=lu?diff(TODAY(),lu.d):99;
+  const hasNext=S.tasks.some(t=>!t.done&&t.due&&(t.thread===e.id||(t.project===e.id)));
+  if(!hasNext)return 'brak zadania z datą';
+  if(n>=7)return `ostatni update ${n} dni temu`;
+  return null;
+}
 
-const LOOSE=[
- {client:'INEA',t:'Raporty październik SLA + Rozwój (RCP vs ADO)',who:'Ja',due:'2026-10-29',p:1,paper:true},
- {client:'INEA',t:'Wysłać raporty Jankowi (akceptacja przed urlopem)',who:'Ja',due:'2026-10-29',p:1,paper:true},
- {client:'INEA',t:'Zamknięcie sprintu + tablice ADO listopad',who:'Ja',due:'2026-11-02',p:2,paper:true},
- {client:'INEA',t:'Ustalić, kto odnawia certy TEST (k2it)',who:'Ja',due:'2026-11-06',p:2},
- {client:'INEA',t:'Umowa — termin obowiązywania / aneks',who:'Ja',due:'2026-11-13',p:2},
- {client:'WIE',t:'Waloryzacja wynagrodzenia (rocznica umowy)',who:'Ja',due:'2026-10-27',p:1,paper:true},
- {client:'WIE',t:'Zaplanować upgrade PHP (EOL 8.4 w grudniu)',who:'Ja',due:'2026-11-13',p:2},
- {client:'PKOU',t:'Wyjaśnić z Olą podział FV 75/25 vs 50/50',who:'Ja',due:null,p:3}
-].map(x=>({...x,done:false}));
-
-const PAPER=[
- {client:'INEA',t:'Raporty SLA + Rozwój za poprzedni miesiąc',rule:'co miesiąc, 5. (dzień roboczy)',due:'2026-11-05',lead:2},
- {client:'INEA',t:'Nowa iteracja ADO + task „Zarządzanie projektem”',rule:'pierwszy dzień roboczy miesiąca',due:'2026-11-02',lead:1},
- {client:'PKOU',t:'Raport godzinowy za poprzedni miesiąc',rule:'co miesiąc, 5.',due:'2026-11-05',lead:2},
- {client:'PKOU',t:'Faktury cykliczne — weryfikacja pliku (PKOU, Wiener)',rule:'co miesiąc, 6.',due:'2026-11-06',lead:1},
- {client:'WIE',t:'Raport godzinowy + stan puli rbh',rule:'co miesiąc, 5.',due:'2026-11-05',lead:2},
- {client:'WIE',t:'Monitoring bezpieczeństwa (Drupal SA, PHP, mimemail)',rule:'co miesiąc, 25.',due:'2026-11-25',lead:1},
- {client:'WIE',t:'Waloryzacja wynagrodzenia',rule:'co rok, 27.10',due:'2027-10-27',lead:14},
- {client:'PKOU',t:'Kwartalna aktualizacja Drupala',rule:'co kwartał, początek',due:'2027-01-11',lead:5}
-];
-PROJECTS.forEach(p=>p.paper.forEach(x=>PAPER.push({client:p.client,project:p.id,t:x.t,rule:x.rule,due:x.due,lead:2})));
-PAPER.forEach(p=>p.done=false);
-
-const TERMS=[
- {client:'INEA',t:'Certyfikat SSL inea.pl (PROD)',due:'2026-11-12',kind:'Certyfikat'},
- {client:'INEA',t:'Certy TEST k2it (frontend/backend)',due:'2026-12-05',kind:'Certyfikat'},
- {client:'INEA',t:'Certy STAGE (frontend-stage / backend-stage)',due:'2027-08-17',kind:'Certyfikat'},
- {client:'WIE',t:'PHP 8.4 — koniec wsparcia',due:'2026-12-31',kind:'Platforma'},
- {client:'WIE',t:'Rocznica umowy — waloryzacja',due:'2027-10-27',kind:'Umowa'},
- {client:'INEA',t:'Freeze wdrożeń PROD',due:'2026-12-01',kind:'Okno'}
-];
-const KEYDATES={INEA:[['2026-10-29','Raport do Janka + wycena Kariery'],['2026-10-30','Urlop Janka (do 17.11)'],['2026-11-02','Powrót Zbyszka'],['2026-11-05','Podmiana SSL'],['2026-11-12','Wygasa cert inea.pl',1],['2026-11-18','Okno wdrożeń PROD'],['2026-12-01','Freeze PROD',1],['2026-12-19','Urlop Janka (do 04.01)']],ORL:[['2026-11-05','Rozliczenia CI i TD'],['2026-11-10','Raport VITAY'],['2026-11-20','Mail o kupony'],['2027-01-08','Protokół Q4']],WIE:[['2026-11-02','Wdrożenie Drupal + PHP'],['2026-12-31','EOL PHP 8.4',1]]};
-
-const BOOK={weeks:['26.10','02.11','09.11','16.11','23.11'],rows:[
- {who:'Krystian',what:'Stały booking: CNK, PKOU, Wiener, INEA',vals:[2.5,2.5,2.5,2.5,2.5],fixed:true},
- {who:'Natalia',what:'VITAY — kupony (ostatni tydzień: 1 MD zamiast 0,5)',vals:[1,0.5,0.5,0.5,1],fixed:true},
- {who:'Natalia',what:'INEA — testy paczki 1',vals:[0,1,0,0,0],todo:true},
- {who:'Patryk Kilian',what:'INEA — FE proces sprzedażowy',vals:[3,3,3,3,3],todo:true},
- {who:'Piotr Nazaruk',what:'ORLEN — plugin mapowy (Dominika), łącznie 1 MD',vals:[0,0,1,0,0],todo:true},
- {who:'Zbyszek + Krystian',what:'INEA — podmiana SSL',vals:[0,1,0,0,0],todo:true},
- {who:'Romeo',what:'ORLEN — TradeDoubler Etap 2',vals:['?','?','?','?','?'],todo:true}
-]};
-
-const TPL={vitay:`Temat: Materiały do kuponów i promocji – {KOLEJNY_MIESIĄC} {ROK}
-
-Cześć Wiolu, cześć Kamilo,
-zbliża się {KOLEJNY_MIESIĄC}, dlatego prosimy o przesłanie materiałów do kuponów (Wiola) oraz do promocji (Kamila) na ten miesiąc. Dzięki temu przygotujemy definicje w CMS z wyprzedzeniem, a w dniu aktywacji zweryfikujemy dostępność i potwierdzimy to mailowo. Jeśli planujecie także pushe lub banery, dajcie proszę znać przy okazji – uwzględnimy je w planie prac.`};
-
-const clientOf=id=>CLIENTS.find(c=>c.id===id);
-const allTasks=()=>{
-  const out=[];
-  THREADS.forEach(th=>th.tasks.forEach(x=>out.push({...x,ref:x,client:th.client,thread:th.id,threadName:th.name})));
-  LOOSE.forEach(x=>out.push({...x,ref:x,thread:null}));
-  PAPER.forEach(x=>out.push({t:x.t,who:'Ja',due:x.due,p:2,done:x.done,ref:x,client:x.client,thread:x.project||null,paper:true}));
-  return out;
-};
-
-let state={view:'dzis',client:null,theme:'auto'};
-try{state.theme=localStorage.getItem('cd-theme')||'auto'}catch(e){}
-
-/* ---------- nav ---------- */
-function navBtn(id,label,cnt,hot,dot){
-  const cur=(state.view===id && !state.client)||(state.client===id);
-  return `<button class="nav" type="button" data-nav="${id}" aria-current="${cur}">${dot?`<span class="dot" style="background:${dot}"></span>`:''}<span>${label}</span>${cnt!=null?`<span class="cnt ${hot?'hot':''}">${cnt}</span>`:''}</button>`;
+/* ================= nav ================= */
+function navBtn(id,label,cnt,hot,color){
+  const cur=ui.client?ui.client===id:ui.view===id;
+  return `<button class="nav ${color?'c-'+color:''}" type="button" data-nav="${id}" aria-current="${cur}">${color?'<span class="sw"></span>':''}<span>${label}</span>${cnt!=null?`<span class="cnt ${hot?'hot':''}">${cnt}</span>`:''}</button>`;
 }
 function renderNav(){
-  const t=allTasks().filter(x=>!x.done&&x.due);
-  const late=t.filter(x=>D(x.due)<TODAY).length, today=t.filter(x=>days(D(x.due),TODAY)===0).length;
-  document.getElementById('navMain').innerHTML=`<div class="navlabel">Pokład</div>`+navBtn('dzis','Dziś',late+today,late>0)+navBtn('czekamy','Czekamy na…',THREADS.filter(x=>x.waitSince).length);
-  document.getElementById('navClients').innerHTML=`<div class="navlabel">Klienci</div>`+CLIENTS.map(c=>navBtn(c.id,c.name,THREADS.filter(t=>t.client===c.id&&t.status!=='ok').length+PROJECTS.filter(p=>p.client===c.id).length,false,c.color)).join('');
-  document.getElementById('navTools').innerHTML=`<div class="navlabel">Narzędzia</div>`+navBtn('papier','Papierologia',PAPER.filter(p=>!p.done&&days(D(p.due),TODAY)<=14).length)+navBtn('booking','Booking')+navBtn('krystian','Lista dla Krystiana')+navBtn('terminy','Rejestr terminów')+navBtn('archiwum','Archiwum');
+  const o=open();const late=o.filter(t=>t.due&&t.due<TODAY()).length,tod=o.filter(t=>t.due===TODAY()).length;
+  const wk=o.filter(t=>t.due&&t.due>TODAY()&&t.due<=add(TODAY(),6)).length;
+  const waits=[...S.projects,...S.threads].filter(e=>e.status==='client'||e.status==='team').length;
+  document.getElementById('navMain').innerHTML=`<div class="navlabel">Kokpit</div>`+navBtn('dzis','Dziś',late+tod,late>0)+navBtn('tydzien','Ten tydzień',wk)+navBtn('dalej','Następne tygodnie')+navBtn('kalendarz','Kalendarz')+navBtn('czekamy','Czekamy na…',waits);
+  document.getElementById('navClients').innerHTML=`<div class="navlabel">Klienci</div>`+S.clients.map(c=>navBtn(c.id,esc(c.name),open().filter(t=>t.client===c.id).length,false,c.color)).join('');
+  document.getElementById('navTools').innerHTML=`<div class="navlabel">Narzędzia</div>`+navBtn('papier','Papierologia',o.filter(t=>t.cat==='pap'&&t.due<=add(TODAY(),14)).length)+navBtn('booking','Booking')+navBtn('osoba','Lista zadań osoby')+navBtn('archiwum','Archiwum');
 }
 
-/* ---------- helpers ---------- */
-const pill=s=>`<span class="pill ${ST[s][1]}">${ST[s][0]}</span>`;
-const cchip=id=>{const c=clientOf(id);return `<span class="chip"><span class="dot" style="background:${c.color}"></span>${c.name}</span>`};
-const whenCls=d=>d&&D(d)<TODAY?'when late':'when';
-function taskRow(x,showClient=true){
-  const k=registerRef(x.ref);
-  return `<div class="row ${x.done?'done':''}">
-    <input class="chk" type="checkbox" id="c${k}" data-k="${k}" ${x.done?'checked':''} aria-label="Oznacz jako zrobione">
-    <div class="t"><label class="title" for="c${k}">${x.p?`<span class="prio p${x.p}" title="priorytet"></span> `:''}${esc(x.t)}</label>
-      <div class="meta">${showClient?cchip(x.client):''}${x.thread?`<button type="button" class="chip" data-open="${x.thread}">${esc(x.thread)}</button>`:''}${x.paper?'<span class="chip">papierologia</span>':''}${x.who&&x.who!=='Ja'?`<span class="who">→ ${esc(x.who)}</span>`:''}</div></div>
-    <span class="${whenCls(x.due)}">${x.due?fmtD(x.due):'bez daty'}</span></div>`;
-}
-const REFS=[];function registerRef(r){let i=REFS.indexOf(r);if(i<0){REFS.push(r);i=REFS.length-1}return i}
-
-/* ---------- views ---------- */
+/* ================= views ================= */
 function vDzis(){
-  const open=allTasks().filter(x=>!x.done);
-  const late=open.filter(x=>x.due&&D(x.due)<TODAY);
-  const tod=open.filter(x=>x.due&&days(D(x.due),TODAY)===0);
-  const endW=new Date(TODAY);endW.setDate(TODAY.getDate()+(7-((TODAY.getDay()+6)%7))-1);
-  const week=open.filter(x=>x.due&&D(x.due)>TODAY&&D(x.due)<=endW);
-  const next=open.filter(x=>x.due&&D(x.due)>endW&&days(D(x.due),TODAY)<=28);
-  const waits=THREADS.filter(t=>t.waitSince).sort((a,b)=>D(a.waitSince)-D(b.waitSince));
-  const lost=THREADS.filter(t=>t.status!=='ok'&&(!t.nextDate||days(TODAY,D(t.last.d))>=7));
-  const soon=TERMS.filter(t=>days(D(t.due),TODAY)<=45).sort((a,b)=>D(a.due)-D(b.due));
-  const grp=(label,arr,cls)=>`<div class="hzhead"><h2>${label} <span class="n">${arr.length}</span></h2><span class="bar"></span></div>${arr.length?arr.sort((a,b)=>(a.due||'').localeCompare(b.due||'')).map(x=>taskRow(x)).join(''):`<div class="who" style="padding:4px 10px">Czysto.</div>`}`;
-  return `<div class="eyebrow">Telemetria · ${['niedziela','poniedziałek','wtorek','środa','czwartek','piątek','sobota'][TODAY.getDay()]} ${fmt(iso(TODAY))}.2026</div>
-  <h1>Dzień dobry, Wiktorio <span class="demo">makieta · dane z 21–27.10</span></h1>
-  <p class="sub">Wszystko, co wymaga uwagi, ze wszystkich klientów. Odhaczaj tutaj albo w karcie wątku.</p>
+  const o=open();const T0=TODAY();
+  const late=o.filter(t=>t.due&&t.due<T0).sort((a,b)=>a.due.localeCompare(b.due));
+  const tod=o.filter(t=>t.due===T0);
+  const doneToday=S.tasks.filter(t=>t.done===T0);
+  const week=o.filter(t=>t.due&&t.due>T0&&t.due<=add(T0,6)).sort((a,b)=>a.due.localeCompare(b.due));
+  const nxt=o.filter(t=>t.due&&t.due>add(T0,6)&&t.due<=add(T0,27)).sort((a,b)=>a.due.localeCompare(b.due));
+  const waits=[...S.projects,...S.threads].filter(e=>e.status==='client'||e.status==='team').sort((a,b)=>a.since.localeCompare(b.since));
+  const lost=[...S.projects,...S.threads].filter(e=>isOpen(e)&&lostReason(e));
+  const grp=(label,arr,extra='')=>`<div class="hzhead"><h2>${label} <span class="n">${arr.length}</span></h2><span class="bar"></span>${extra}</div>${arr.length?arr.map(t=>taskRow(t)).join(''):`<div class="muted" style="padding:4px 10px">Czysto.</div>`}`;
+  return `<div class="eyebrow">Telemetria · ${DOWL[D(T0).getDay()]} ${fmt(T0)}.${D(T0).getFullYear()}</div>
+  <h1>Dzień dobry, Wiktorio <span class="demo">makieta · „dziś” = ${fmt(T0)}</span></h1>
+  <p class="sub">Wszystko, co wymaga uwagi, ze wszystkich klientów. Kliknij tytuł, żeby edytować. Odhaczone zostają przekreślone do końca dnia, potem trafiają do archiwum.</p>
   <div class="stats">
-    <div class="stat crit"><div class="v">${late.length}</div><div class="l">zaległe</div></div>
+    <button type="button" class="stat crit" data-nav="dzis"><div class="v">${late.length}</div><div class="l">zaległe</div></button>
     <div class="stat"><div class="v">${tod.length}</div><div class="l">na dziś</div></div>
-    <div class="stat wait"><div class="v">${waits.length}</div><div class="l">czekamy na kogoś</div></div>
-    <div class="stat warn"><div class="v">${lost.length}</div><div class="l">sygnał utracony</div></div>
+    <div class="stat ok"><div class="v">${doneToday.length}</div><div class="l">zrobione dziś</div></div>
+    <button type="button" class="stat wait" data-nav="czekamy"><div class="v">${waits.length}</div><div class="l">czekamy na kogoś</div></button>
   </div>
   <div class="grid2">
-    <section class="panel hz" aria-label="Plan lotu">
-      ${grp('Zaległe',late)}${grp('Dziś',tod)}${grp('Ten tydzień',week)}${grp('Następne 3 tygodnie',next)}
+    <section class="panel">
+      ${grp('Zaległe',late)}${grp('Dziś',[...tod,...doneToday])}${grp('Ten tydzień',week)}${grp('Następne tygodnie',nxt,'<button class="btn sm ghost" type="button" data-nav="dalej">więcej →</button>')}
     </section>
     <div class="stack">
-      <section class="panel"><h2>Czekamy na… <span class="n">${waits.length}</span></h2>
-        ${waits.map(t=>{const n=days(TODAY,D(t.waitSince));const a=n>=7?'a3':n>=3?'a2':'a1';return `<div class="wait"><div><button class="linkish who2" type="button" data-open="${t.id}">${esc(t.waitWho)}</button></div><span class="age ${a}">${n} dni</span><div class="what">${esc(t.waitWhat)} · ${cchip(t.client)}</div></div>`}).join('')}
-      </section>
+      <section class="panel"><div class="sechead"><h2>Czekamy na… <span class="n">${waits.length}</span></h2><span class="sp"></span><button class="btn sm ghost" type="button" data-nav="czekamy">wszystko →</button></div>
+        ${waits.slice(0,7).map(waitRow).join('')}</section>
       <section class="panel"><h2>Sygnał utracony <span class="n">${lost.length}</span></h2>
-        <p class="who" style="margin:4px 0 6px">Wątki bez następnego kroku z datą albo bez update'u od 7+ dni.</p>
-        ${lost.map(t=>`<div class="lost"><button class="linkish" type="button" data-open="${t.id}">${esc(t.name)}</button><span class="why">${!t.nextDate?'brak daty następnego kroku':'ostatni update '+days(TODAY,D(t.last.d))+' dni temu'}</span><span>${cchip(t.client)}</span></div>`).join('')}
-      </section>
-      <section class="panel"><h2>Na radarze · 45 dni</h2>
-        <div class="list">${soon.map(t=>`<div class="li"><span class="${days(D(t.due),TODAY)<=14?'when late':'when'}">${fmt(t.due)}</span><span class="x">${esc(t.t)}</span>${cchip(t.client)}</div>`).join('')}</div>
+        <p class="muted" style="margin:4px 0 6px">Projekty i wątki bez zadania z datą albo bez update'u od 7+ dni. Dodaj zadanie albo update — znikną stąd.</p>
+        ${lost.map(e=>`<div class="lost"><button class="linkish" type="button" data-open="${e.id}">${esc(e.name)}</button><span class="why">${lostReason(e)}</span><span>${crumbs({client:e.client,project:e.project||null,thread:null})}</span></div>`).join('')||'<p class="muted">Wszystko pod kontrolą.</p>'}
       </section>
     </div>
   </div>`;
 }
-function threadCard(t){
-  const done=t.tasks.filter(x=>x.done).length,all=t.tasks.length;
-  return `<button class="card" type="button" data-open="${t.id}">
-    <div class="top"><span class="code">${t.id}${t.ref?' · '+esc(t.ref):''}</span>${pill(t.status)}</div>
-    <div class="name">${esc(t.name)}</div>
-    <dl class="kv"><dt>Piłka</dt><dd>${esc(t.ball)}</dd><dt>Dalej</dt><dd>${esc(t.next)}</dd></dl>
-    <div class="upd"><span class="d">Ostatni update · ${fmt(t.last.d)}</span>${esc(t.last.t)}</div>
-    <div class="foot"><span class="${whenCls(t.nextDate)}">${t.nextDate?'termin '+fmtD(t.nextDate):'brak terminu'}</span>${all?`<span class="prog"><i><b style="width:${Math.round(done/all*100)}%"></b></i>${done}/${all}</span>`:''}</div>
-  </button>`;
+function waitRow(e){
+  const n=diff(TODAY(),e.since);const a=n>=7?'a3':n>=3?'a2':'a1';const lu=lastUpd(e);
+  return `<div class="wait"><div><button class="linkish" type="button" data-open="${e.id}">${esc(e.name)}</button> ${pill(e.status)}</div><span class="age ${a}">${n} dni</span><div class="what">${lu?esc(lu.t):''}</div></div>`;
 }
-function vClient(id){
-  const c=clientOf(id);
-  const projs=PROJECTS.filter(p=>p.client===id);
-  const ths=THREADS.filter(t=>t.client===id&&!t.project&&t.status!=='ok');
-  const loose=LOOSE.filter(x=>x.client===id);
-  const paper=PAPER.filter(x=>x.client===id&&!x.project);
-  const kd=KEYDATES[id]||[];
-  const bk=BOOK.rows.filter(r=>r.what.toUpperCase().includes(c.name.toUpperCase())||(id==='CNK'&&r.who==='Krystian'));
-  if(!projs.length&&!ths.length&&!loose.length){
-    return `<div class="eyebrow">Klient</div><h1>${c.name}</h1><div class="facts">${c.facts.map(f=>`<span>${f[0]}: <b>${esc(f[1])}</b></span>`).join('')}</div>
-    <div class="empty"><p style="font-family:var(--f-hud);font-size:16px;margin:0 0 6px">Jeszcze nic na orbicie</p><p style="margin:0 0 14px">Dodaj pierwszy projekt albo wątek dla ${c.name}. Możesz też wkleić update z Claude — klient zostanie rozpoznany po kodzie.</p>
-    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn primary" type="button" data-add="thread" data-client="${id}">＋ Nowy wątek</button><button class="btn" type="button" data-add="project" data-client="${id}">＋ Nowy projekt</button></div></div>`;
-  }
-  return `<div class="clienthead"><div><div class="eyebrow">Klient</div><h1>${c.name}</h1></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" data-add="project" data-client="${id}">＋ Projekt</button><button class="btn primary" type="button" data-add="thread" data-client="${id}">＋ Wątek</button></div></div>
-  <div class="facts">${c.facts.map(f=>`<span>${f[0]}: <b>${esc(f[1])}</b></span>`).join('')}</div>
-  ${kd.length?`<section class="panel" style="margin-bottom:18px"><h2>Kluczowe daty</h2><div class="tl">${kd.map(k=>`<div class="ev ${k[2]?'crit':''}"><div class="d">${fmtD(k[0])}</div><div class="x">${esc(k[1])}</div></div>`).join('')}</div></section>`:''}
-  ${projs.map(p=>{const inner=THREADS.filter(t=>t.project===p.id);return `<section class="project">
-    <div class="phead"><div><div class="ptag">Projekt · ${p.id} · ${esc(p.ref)}</div><button class="linkish pname" type="button" data-open="${p.id}">${esc(p.name)}</button></div>${pill(p.status)}</div>
-    <div class="pgrid">
-      <div class="mini"><div class="upd"><span class="d">Ostatni update · ${fmt(p.last.d)}</span>${esc(p.last.t)}</div>
-        <dl class="kv" style="margin-top:4px"><dt>Piłka</dt><dd>${esc(p.ball)}</dd><dt>Dalej</dt><dd>${esc(p.next)} · <span class="${whenCls(p.nextDate)}">${fmtD(p.nextDate)}</span></dd></dl></div>
-      <div class="mini"><h2 style="font-size:11.5px">Wątki w projekcie <span class="n">${inner.length}</span></h2>
-        ${inner.map(t=>`<button class="minirow" type="button" data-open="${t.id}"><span class="nm">${esc(t.name)}</span>${pill(t.status)}</button>`).join('')||'<span class="who">Brak — dodaj wątek w projekcie.</span>'}
-        <h2 style="font-size:11.5px;margin-top:8px">Papierologia projektu <span class="n">${p.paper.length}</span></h2>
-        ${p.paper.map(x=>`<div class="minirow"><span class="nm">${esc(x.t)}</span><span class="${whenCls(x.due)}">${fmt(x.due)}</span></div>`).join('')}
-      </div></div></section>`}).join('')}
-  <section class="section"><h2>Wątki <span class="n">${ths.length}</span></h2><div class="cards">${ths.map(threadCard).join('')}</div></section>
-  <div class="cols3 section">
-    <section class="panel"><h2>Luźne zadania <span class="n">${loose.length}</span></h2>${loose.map(x=>taskRow({...x,ref:x},false)).join('')||'<p class="who">Brak.</p>'}</section>
-    <section class="panel"><h2>Papierologia <span class="n">${paper.length}</span></h2><div class="list">${paper.map(x=>`<div class="li"><span class="${whenCls(x.due)}">${fmt(x.due)}</span><span class="x">${esc(x.t)}<br><span class="rule">${esc(x.rule)}</span></span></div>`).join('')||'<p class="who">Brak.</p>'}</div></section>
-    <section class="panel"><h2>Booking</h2><div class="list">${bk.map(r=>`<div class="li"><span class="x"><b>${esc(r.who)}</b><br><span class="who">${esc(r.what)}</span></span><span class="rule">${r.vals[0]} MD/tydz.</span></div>`).join('')||'<p class="who">Brak.</p>'}</div></section>
-  </div>`;
+function chip(t){
+  const col=colorOf(t);
+  return `<button type="button" class="chipbtn c-${col} ${t.done?'done':''}" data-task="${t.id}">${t.cat==='pap'?'↻ ':t.cat==='term'?'⚑ ':''}${esc(t.title)}<span class="ctx">${esc(C(t.client).name)}${t.project&&P(t.project)?' › '+esc(P(t.project).name):''}${t.who!=='me'?' · '+esc(pname(t.who).split(' ')[0]):''}</span></button>`;
+}
+function vTydzien(){
+  const T0=TODAY();const days=[...Array(7)].map((_,i)=>add(T0,i));
+  const late=open().filter(t=>t.due&&t.due<T0);
+  return `<div class="eyebrow">Kokpit</div><h1>Ten tydzień</h1><p class="sub">7 dni od dziś. Zaległe są doklejone do dzisiejszego dnia na czerwono. Kliknij zadanie, żeby je edytować lub przesunąć datę.</p>
+  <div class="week">${days.map((d,i)=>{const it=S.tasks.filter(t=>(t.due===d&&!t.done)||(i===0&&t.done===d));const we=!isWork(d);
+    return `<div class="wcol ${i===0?'today':''} ${we?'we':''}"><div class="wd"><span>${DOW[D(d).getDay()]} ${fmt(d)}</span><span>${it.length||''}</span></div>${i===0&&late.length?`<div class="muted" style="color:var(--crit)">+ ${late.length} zaległych</div>`:''}${it.map(chip).join('')}<button class="plus" type="button" data-newtask="${d}" aria-label="Dodaj zadanie na ${fmt(d)}">＋</button></div>`}).join('')}</div>
+  <div class="section"><div class="sechead"><h2>Dalej</h2><span class="sp"></span><button class="btn sm" type="button" data-nav="dalej">Następne tygodnie →</button><button class="btn sm" type="button" data-nav="kalendarz">Kalendarz →</button></div></div>`;
+}
+function vDalej(){
+  const T0=TODAY();const start=add(monday(T0),7);
+  const weeks=[...Array(6)].map((_,i)=>add(start,i*7));
+  return `<div class="eyebrow">Kokpit</div><h1>Następne tygodnie</h1><p class="sub">6 tygodni po bieżącym — co się zbliża i czym zająć się z wyprzedzeniem.</p>
+  <div class="stack">${weeks.map(w=>{const it=open().filter(t=>t.due&&t.due>=w&&t.due<=add(w,6)).sort((a,b)=>a.due.localeCompare(b.due));
+    return `<section class="panel"><div class="sechead"><h2>Tydzień ${fmt(w)} – ${fmt(add(w,6))} <span class="n">${it.length}</span></h2></div>${it.map(t=>taskRow(t)).join('')||'<p class="muted">Nic zaplanowanego.</p>'}</section>`}).join('')}</div>`;
+}
+function vKalendarz(){
+  const base=ui.cal||TODAY().slice(0,7);const [y,m]=base.split('-').map(Number);
+  const first=y+'-'+pad(m)+'-01';const start=monday(first);
+  const cells=[...Array(42)].map((_,i)=>add(start,i));
+  const prev=iso(new Date(y,m-2,1)).slice(0,7),next=iso(new Date(y,m,1)).slice(0,7);
+  return `<div class="clienthead"><div><div class="eyebrow">Kokpit</div><h1>Kalendarz · ${MON[m-1]} ${y}</h1></div>
+   <div class="formrow"><button class="btn sm" type="button" data-cal="${prev}">← ${MON[(m+10)%12]}</button><button class="btn sm" type="button" data-cal="">Dziś</button><button class="btn sm" type="button" data-cal="${next}">${MON[m%12]} →</button></div></div>
+  <p class="sub">Wszystko, co ma datę: zadania, papierologia (↻) i terminy (⚑), w kolorach projektów. W aplikacji te same wpisy trafią też do kalendarza macOS „Centrum Dowodzenia”.</p>
+  <div class="cal">${['pn','wt','śr','cz','pt','sb','nd'].map(d=>`<div class="h">${d}</div>`).join('')}
+  ${cells.map(d=>{const it=S.tasks.filter(t=>(t.due===d&&!t.done)||t.done===d&&false);const out=d.slice(0,7)!==base;
+    return `<div class="c ${out?'out':''} ${d===TODAY()?'today':''}"><span class="num">${D(d).getDate()}</span>${it.slice(0,3).map(t=>`<button type="button" class="chipbtn c-${colorOf(t)}" data-task="${t.id}">${t.cat==='pap'?'↻ ':t.cat==='term'?'⚑ ':''}${esc(t.title)}</button>`).join('')}${it.length>3?`<span class="more">+${it.length-3} więcej</span>`:''}</div>`}).join('')}</div>`;
 }
 function vCzekamy(){
-  const w=THREADS.filter(t=>t.waitSince).sort((a,b)=>D(a.waitSince)-D(b.waitSince));
-  return `<div class="eyebrow">Orbita oczekująca</div><h1>Czekamy na…</h1><p class="sub">Najdłużej czekające na górze. Żółty od 3 dni, czerwony od 7 — wtedy warto się przypomnieć.</p>
-  <div class="tablewrap"><table><thead><tr><th>Od</th><th>Na kogo</th><th>W jakiej sprawie</th><th>Wątek</th><th>Klient</th></tr></thead><tbody>
-  ${w.map(t=>{const n=days(TODAY,D(t.waitSince));const a=n>=7?'a3':n>=3?'a2':'a1';return `<tr><td><span class="age ${a}">${n} dni</span></td><td><b>${esc(t.waitWho)}</b></td><td>${esc(t.waitWhat)}</td><td><button class="linkish" type="button" data-open="${t.id}">${esc(t.name)}</button></td><td>${cchip(t.client)}</td></tr>`}).join('')}
+  const w=[...S.projects,...S.threads].filter(e=>e.status==='client'||e.status==='team').sort((a,b)=>a.since.localeCompare(b.since));
+  return `<div class="eyebrow">Orbita oczekująca</div><h1>Czekamy na…</h1><p class="sub">Projekty i wątki ze statusem „Czekam na klienta” albo „Czekam na zespół”. Licznik liczy dni od zmiany statusu. Żółty od 3 dni, czerwony od 7.</p>
+  <div class="tablewrap"><table><thead><tr><th>Od</th><th>Co</th><th>Status</th><th>Ostatni update</th><th>Gdzie</th></tr></thead><tbody>
+  ${w.map(e=>{const n=diff(TODAY(),e.since);const a=n>=7?'a3':n>=3?'a2':'a1';const lu=lastUpd(e);return `<tr><td><span class="age ${a}">${n} dni</span></td><td><button class="linkish" type="button" data-open="${e.id}">${esc(e.name)}</button></td><td>${pill(e.status)}</td><td class="muted">${lu?fmt(lu.d)+' · '+esc(lu.t):''}</td><td>${crumbs({client:e.client,project:e.project||null})}</td></tr>`}).join('')}
   </tbody></table></div>`;
 }
-function fillTpl(s){
-  const M=['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'];
-  const n=new Date(TODAY.getFullYear(),TODAY.getMonth()+1,1);
-  return s.replaceAll('{KOLEJNY_MIESIĄC}',M[n.getMonth()]).replaceAll('{ROK}',n.getFullYear());
+function entCard(e,isP){
+  const lu=e.updates[0];const prev=e.updates.slice(1,3);
+  const tk=open().filter(t=>isP?t.project===e.id:t.thread===e.id);
+  const inner=isP?S.threads.filter(t=>t.project===e.id&&isOpen(t)):[];
+  const pap=isP?open().filter(t=>t.project===e.id&&t.cat==='pap').sort((a,b)=>a.due.localeCompare(b.due)):[];
+  const nextT=tk.filter(t=>t.due).sort((a,b)=>a.due.localeCompare(b.due))[0];
+  return `<article class="card ${isP?'proj c-'+e.color:''}">
+    <div class="hd"><div style="min-width:0"><span class="code">${isP?'PROJEKT · ':''}${e.id}</span><button type="button" class="nm" data-open="${e.id}">${esc(e.name)}</button></div>${pill(e.status)}</div>
+    <div class="bd">
+      ${lu?`<div class="upd"><span class="d">Ostatni update · ${fmtD(lu.d)}</span>${esc(lu.t)}</div>`:'<div class="muted">Brak update\'ów.</div>'}
+      ${prev.length?`<div class="prev">${prev.map(u=>`<span><b>${fmt(u.d)}</b>${esc(u.t.length>110?u.t.slice(0,110)+'…':u.t)}</span>`).join('')}</div>`:''}
+      ${inner.length?`<div class="inner"><h2 style="font-size:11px">Wątki w projekcie</h2>${inner.map(t=>`<button class="minirow" type="button" data-open="${t.id}"><span class="nm">${esc(t.name)}</span>${pill(t.status)}</button>`).join('')}</div>`:''}
+      ${pap.length?`<div class="inner"><h2 style="font-size:11px">Papierologia projektu</h2>${pap.slice(0,3).map(t=>`<button class="minirow" type="button" data-task="${t.id}"><span class="nm">↻ ${esc(t.title)}</span><span class="when ${t.due<TODAY()?'late':''}">${fmt(t.due)}</span></button>`).join('')}</div>`:''}
+      ${!isP&&e.deadline?`<div class="muted">Deadline: <span class="when ${e.deadline<TODAY()?'late':''}">${fmtD(e.deadline)}</span></div>`:''}
+    </div>
+    <div class="ft"><button class="btn sm" type="button" data-qupd="${e.id}">＋ Update</button><button class="btn sm" type="button" data-newtask="" data-ctx="${e.id}">＋ Zadanie</button>${isP?`<button class="btn sm" type="button" data-newthread="${e.id}">＋ Wątek</button>`:''}<span class="sp"></span><span class="muted">${tk.length} otw.${nextT?' · '+fmt(nextT.due):''}</span></div>
+  </article>`;
+}
+function vClient(id){
+  const c=C(id);const T0=TODAY();
+  const projs=S.projects.filter(p=>p.client===id&&isOpen(p));
+  const ths=S.threads.filter(t=>t.client===id&&!t.project&&isOpen(t));
+  const closed=[...S.projects,...S.threads].filter(e=>e.client===id&&!isOpen(e));
+  const loose=S.tasks.filter(t=>t.client===id&&!t.project&&!t.thread&&t.cat!=='pap'&&(!t.done||t.done===T0));
+  const pap=open().filter(t=>t.client===id&&!t.project&&t.cat==='pap').sort((a,b)=>a.due.localeCompare(b.due));
+  const tl=open().filter(t=>t.client===id&&t.due&&t.due>=add(T0,-14)&&t.due<=add(T0,120));
+  const dates=[...new Set(tl.map(t=>t.due))].sort();
+  if(!dates.includes(T0))dates.push(T0),dates.sort();
+  const nw=add(monday(T0),7);
+  const fx=S.booking.fixed.filter(f=>f.client===id);
+  const nd=S.booking.needs.filter(n=>n.client===id&&n.week>=monday(T0)&&n.status!=='odrzucone');
+  return `<div class="clienthead c-${c.color}"><div><div class="eyebrow">Klient</div><h1 style="display:flex;align-items:center;gap:10px"><span class="sw" style="width:14px;height:14px;border-radius:4px"></span>${esc(c.name)}</h1></div>
+    <button class="btn primary" type="button" data-act="addmenu" data-client="${id}">＋ Dodaj w ${esc(c.name)}</button></div>
+  <section class="panel"><div class="sechead"><h2>Booking</h2><span class="sp"></span><button class="btn sm" type="button" data-nav="booking">Pełny booking →</button></div>
+    <div class="cols2"><div><div class="sechead" style="margin-bottom:4px"><span class="muted">Stały booking</span><span class="sp"></span><button class="plus" type="button" data-addfixed="${id}" aria-label="Dodaj stały booking">＋</button></div>
+      <div class="list">${fx.map(f=>`<div class="li"><span class="x"><b>${esc(pname(f.person))}</b> <span class="muted">${esc(PER(f.person)?PER(f.person).role:'')}</span>${f.project?`<br>${crumbs({client:id,project:f.project})}`:''}</span><span class="rule">${f.md??'?'} MD/tydz.</span></div>`).join('')||'<p class="muted">Brak.</p>'}</div></div>
+    <div><div class="sechead" style="margin-bottom:4px"><span class="muted">Zebrane potrzeby (od tygodnia ${fmt(monday(T0))})</span><span class="sp"></span><button class="plus" type="button" data-addneed="${id}" aria-label="Dodaj potrzebę">＋</button></div>
+      <div class="list">${nd.map(n=>`<div class="li"><span class="x"><b>${esc(pname(n.person))}</b> — ${esc(n.note)}<br><span class="rule">tydz. ${fmt(n.week)} · ${n.md??'?'} MD · ${n.status}</span></span></div>`).join('')||'<p class="muted">Brak zebranych potrzeb.</p>'}</div></div></div>
+  </section>
+  <section class="panel section"><div class="sechead"><h2>Oś czasu <span class="n">${tl.length}</span></h2><span class="sp"></span><div class="tlnav"><button class="btn sm" type="button" data-tl="-1" aria-label="Przewiń wstecz">←</button><button class="btn sm" type="button" data-tl="1" aria-label="Przewiń dalej">→</button></div></div>
+    <div class="tl" id="tl">${dates.map(d=>{const it=tl.filter(t=>t.due===d);return `<div class="day ${d===T0?'today':''} ${d<T0?'late':''}" ${d===T0?'id="tlToday"':''}><span class="d">${d===T0?'DZIŚ · ':''}${fmtD(d)}</span>${it.map(t=>`<button type="button" class="it c-${colorOf(t)}" data-task="${t.id}">${t.cat==='pap'?'↻ ':t.cat==='term'?'⚑ ':''}${esc(t.title)}</button>`).join('')}</div>`}).join('')}</div>
+  </section>
+  <section class="section"><div class="sechead"><h2>Projekty <span class="n">${projs.length}</span></h2><button class="plus" type="button" data-newproject="${id}" aria-label="Nowy projekt">＋</button></div>
+    ${projs.length?`<div class="cards">${projs.map(p=>entCard(p,true)).join('')}</div>`:`<div class="empty">Brak projektów. <button class="btn sm" type="button" data-newproject="${id}">＋ Nowy projekt</button></div>`}</section>
+  <section class="section"><div class="sechead"><h2>Wątki <span class="n">${ths.length}</span></h2><button class="plus" type="button" data-newthread="" data-client="${id}" aria-label="Nowy wątek">＋</button></div>
+    ${ths.length?`<div class="cards">${ths.map(t=>entCard(t,false)).join('')}</div>`:`<div class="empty">Brak wątków. <button class="btn sm" type="button" data-newthread="" data-client="${id}">＋ Nowy wątek</button></div>`}</section>
+  <div class="cols2 section">
+    <section class="panel"><div class="sechead"><h2>Luźne zadania <span class="n">${loose.filter(t=>!t.done).length}</span></h2><span class="sp"></span><button class="plus" type="button" data-newtask="" data-ctx="${id}" aria-label="Dodaj zadanie">＋</button></div>${loose.map(t=>taskRow(t,{noCtx:true})).join('')||'<p class="muted">Brak.</p>'}</section>
+    <section class="panel"><div class="sechead"><h2>Papierologia klienta <span class="n">${pap.length}</span></h2><span class="sp"></span><button class="plus" type="button" data-newpap="${id}" aria-label="Dodaj obowiązek">＋</button></div>${pap.map(t=>taskRow(t,{noCtx:true})).join('')||'<p class="muted">Brak.</p>'}<p class="muted" style="margin-top:8px">Papierologia projektów jest w kartach projektów.</p></section>
+  </div>
+  ${closed.length?`<details class="fold"><summary class="sumbtn">▸ Wstrzymane i zamknięte (${closed.length})</summary><div class="cards" style="margin-top:12px">${closed.map(e=>entCard(e,!!P(e.id))).join('')}</div></details>`:''}`;
 }
 function vPapier(){
-  const rows=[...PAPER].sort((a,b)=>D(a.due)-D(b.due));
-  return `<div class="eyebrow">Papierologia</div><h1>Obowiązki cykliczne</h1><p class="sub">Odhaczasz — kolejne wystąpienie pojawia się samo. Weekendy i polskie święta przesuwają termin na poprzedni dzień roboczy. Przypomnienie przychodzi X dni wcześniej.</p>
-  <div class="grid2"><div class="tablewrap"><table><thead><tr><th></th><th>Termin</th><th>Obowiązek</th><th>Reguła</th><th>Klient</th></tr></thead><tbody>
-  ${rows.map(x=>{const k=registerRef(x);return `<tr><td><input class="chk" type="checkbox" data-k="${k}" ${x.done?'checked':''} aria-label="Zrobione"></td><td class="${whenCls(x.due)}">${fmtD(x.due)}</td><td>${esc(x.t)}${x.project?`<br><span class="rule">${x.project}</span>`:''}</td><td class="rule">${esc(x.rule)} · przypomnienie ${x.lead} d wcześniej</td><td>${cchip(x.client)}</td></tr>`}).join('')}
-  </tbody></table></div>
-  <section class="panel"><h2>Szablon maila</h2><p class="who" style="margin:6px 0 0">VITAY — materiały do kuponów i promocji · 20. każdego miesiąca. Miesiąc wpisuje się sam.</p>
-  <div class="tpl" id="tplOut">${esc(fillTpl(TPL.vitay))}</div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="button" data-copy="tplOut">Kopiuj treść</button><button class="btn" type="button" data-toast="W aplikacji: otwiera nowy mail w Outlooku z tematem i treścią">Otwórz w Outlooku</button></div></section></div>`;
+  const T0=TODAY();
+  const groups=S.clients.map(c=>({c,items:open().filter(t=>t.client===c.id&&t.cat==='pap').sort((a,b)=>a.due.localeCompare(b.due))})).filter(g=>g.items.length);
+  const done=S.tasks.filter(t=>t.cat==='pap'&&t.done).sort((a,b)=>b.done.localeCompare(a.done));
+  return `<div class="clienthead"><div><div class="eyebrow">Narzędzia</div><h1>Papierologia</h1></div><button class="btn primary" type="button" data-newpap="">＋ Obowiązek</button></div>
+  <p class="sub">Raporty, PO, faktury i cykliczne maile. Odhaczasz — następne wystąpienie i kolejne kroki (np. „czekać na PO → SharePoint”) tworzą się same. Kliknij tytuł, żeby zmienić regułę, przypomnienie, szablon maila albo kolejne kroki. Przy obowiązkach z szablonem jest przycisk „Mail”.</p>
+  <div class="stack">${groups.map(g=>`<section class="panel"><div class="sechead"><h2><span class="sw c-${g.c.color}" style="background:var(--ci)"></span>${esc(g.c.name)} <span class="n">${g.items.length}</span></h2><span class="sp"></span><button class="plus" type="button" data-newpap="${g.c.id}" aria-label="Dodaj obowiązek dla ${esc(g.c.name)}">＋</button></div>
+    ${g.items.map(t=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px">${taskRow(t)}<div class="formrow" style="flex-wrap:nowrap">${t.recur?`<span class="rule" style="max-width:180px">${esc(ruleLabel(t.recur))}</span>`:''}${t.mail?`<button class="btn sm" type="button" data-mail="${t.id}">Mail</button>`:''}</div></div>`).join('')}</section>`).join('')}
+  <details class="fold"><summary class="sumbtn">▸ Archiwum wykonanych (${done.length})</summary><div class="panel" style="margin-top:10px">${done.map(t=>taskRow(t)).join('')||'<p class="muted">Jeszcze nic.</p>'}</div></details></div>`;
 }
 function vBooking(){
-  return `<div class="eyebrow">Booking · spotkanie pn 12:00</div><h1>Zapotrzebowanie na ludzi</h1><p class="sub">MD na tydzień. Pozycje „do zgłoszenia” trzeba zarezerwować na najbliższym spotkaniu bookingowym.</p>
-  <div class="tablewrap"><table><thead><tr><th>Osoba</th><th>Projekt / powód</th>${BOOK.weeks.map(w=>`<th style="text-align:center">tydz. ${w}</th>`).join('')}<th>Status</th></tr></thead><tbody>
-  ${BOOK.rows.map(r=>`<tr><td><b>${esc(r.who)}</b></td><td>${esc(r.what)}</td>${r.vals.map(v=>`<td class="num ${v&&v!=='?'&&!r.fixed?'hi':''}">${v||'·'}</td>`).join('')}<td>${r.fixed?'<span class="pill s-zrobic">stały</span>':'<span class="pill s-zespol">do zgłoszenia</span>'}</td></tr>`).join('')}
-  </tbody></table></div>
-  <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="button" data-toast="Skopiowano podsumowanie bookingu na ten tydzień">Kopiuj podsumowanie na booking</button><button class="btn" type="button" data-toast="W aplikacji: formularz nowej pozycji bookingu">＋ Pozycja</button></div>`;
+  const T0=TODAY();const thisW=monday(T0),nextW=add(thisW,7);
+  const opts=(sel)=>S.people.filter(p=>p.id!=='me').map(p=>`<option value="${p.id}" ${p.id===sel?'selected':''}>${esc(p.name)}</option>`).join('');
+  const whereOpts=(c,p)=>S.clients.map(cl=>`<option value="${cl.id}|" ${cl.id===c&&!p?'selected':''}>${esc(cl.name)}</option>`+S.projects.filter(pp=>pp.client===cl.id).map(pp=>`<option value="${cl.id}|${pp.id}" ${pp.id===p?'selected':''}>${esc(cl.name)} › ${esc(pp.name)}</option>`).join('')).join('');
+  const needs=S.booking.needs.filter(n=>n.week>=thisW).sort((a,b)=>a.week.localeCompare(b.week));
+  const by=ui.bookView;
+  const keyOf=n=>by==='client'?n.client:n.person;
+  const labelOf=k=>by==='client'?C(k).name:pname(k);
+  const keys=[...new Set(needs.map(keyOf))];
+  const wkOpts=sel=>[0,1,2,3,4,5].map(i=>{const w=add(thisW,i*7);return `<option value="${w}" ${w===sel?'selected':''}>tydz. ${fmt(w)}</option>`}).join('');
+  const stOpts=sel=>['zebrane','zgłoszone','zarezerwowane','odrzucone'].map(s=>`<option ${s===sel?'selected':''}>${s}</option>`).join('');
+  return `<div class="clienthead"><div><div class="eyebrow">Narzędzia · spotkanie bookingowe pn 12:00</div><h1>Booking</h1></div>
+   <div class="formrow"><button class="btn" type="button" data-act="bookcopy">Kopiuj podpowiedź na pn ${fmt(nextW)}</button><button class="btn" type="button" disabled title="Etap 3">Importuj Excel z bookingu · AI (wkrótce)</button></div></div>
+  <p class="sub">U góry stały booking (edytujesz w każdej chwili). Niżej potrzeby, które zbierasz w ciągu tygodnia — w poniedziałek masz z nich gotową podpowiedź na spotkanie. Po spotkaniu zmieniasz status na „zarezerwowane”.</p>
+  <section class="panel"><div class="sechead"><h2>Stały booking</h2><span class="sp"></span><button class="btn sm" type="button" data-addfixed="">＋ Pozycja</button></div>
+   <div class="tablewrap"><table><thead><tr><th>Osoba</th><th>Funkcja</th><th>Klient / projekt</th><th>MD / tydz.</th><th>Uwagi</th><th></th></tr></thead><tbody>
+   ${S.booking.fixed.map(f=>`<tr><td><select data-fx="${f.id}" data-f="person">${opts(f.person)}</select></td><td class="muted">${esc(PER(f.person)?PER(f.person).role:'')}</td><td><select data-fx="${f.id}" data-f="where">${whereOpts(f.client,f.project)}</select></td><td class="num"><input type="number" step="0.5" min="0" value="${f.md??''}" data-fx="${f.id}" data-f="md" aria-label="MD"></td><td><input type="text" value="${esc(f.note)}" data-fx="${f.id}" data-f="note" aria-label="Uwagi"></td><td><button class="x-btn" type="button" data-delfx="${f.id}" aria-label="Usuń">✕</button></td></tr>`).join('')}
+   </tbody></table></div></section>
+  <section class="panel section"><div class="sechead"><h2>Zebrane potrzeby</h2><span class="sp"></span>
+    <div class="seg" role="group" aria-label="Grupowanie"><button type="button" data-bv="client" aria-pressed="${by==='client'}">wg klienta</button><button type="button" data-bv="person" aria-pressed="${by==='person'}">wg osoby</button></div>
+    <button class="btn sm primary" type="button" data-addneed="">＋ Potrzeba</button></div>
+   ${keys.map(k=>`<h2 style="margin:14px 0 6px">${esc(labelOf(k))}</h2><div class="tablewrap"><table><thead><tr><th>Tydzień</th><th>${by==='client'?'Osoba':'Klient / projekt'}</th><th>MD</th><th>Na co</th><th>Status</th><th></th></tr></thead><tbody>
+    ${needs.filter(n=>keyOf(n)===k).map(n=>`<tr><td><select data-nd="${n.id}" data-f="week">${wkOpts(n.week)}</select></td><td>${by==='client'?`<select data-nd="${n.id}" data-f="person">${opts(n.person)}</select>`:`<select data-nd="${n.id}" data-f="where">${whereOpts(n.client,n.project)}</select>`}</td><td class="num"><input type="number" step="0.5" min="0" value="${n.md??''}" data-nd="${n.id}" data-f="md" aria-label="MD"></td><td><input type="text" value="${esc(n.note)}" data-nd="${n.id}" data-f="note" aria-label="Na co"></td><td><select data-nd="${n.id}" data-f="status">${stOpts(n.status)}</select></td><td><button class="x-btn" type="button" data-delnd="${n.id}" aria-label="Usuń">✕</button></td></tr>`).join('')}
+   </tbody></table></div>`).join('')||'<p class="muted">Brak potrzeb.</p>'}
+  </section>
+  <section class="panel section"><div class="sechead"><h2>Zespół</h2><span class="sp"></span><button class="btn sm" type="button" data-act="addperson">＋ Osoba</button></div>
+   <div class="tablewrap"><table><thead><tr><th>Imię i nazwisko</th><th>Funkcja</th></tr></thead><tbody>
+   ${S.people.map(p=>`<tr><td><input type="text" value="${esc(p.name)}" data-pp="${p.id}" data-f="name" aria-label="Imię i nazwisko"></td><td><input type="text" value="${esc(p.role)}" data-pp="${p.id}" data-f="role" aria-label="Funkcja"></td></tr>`).join('')}
+   </tbody></table></div></section>`;
 }
-function krysText(){
-  const ks=allTasks().filter(x=>!x.done&&/krystian/i.test(x.who||''));
+function personText(pid){
+  const T0=TODAY();const ks=open().filter(t=>t.who===pid);
   const d1=[],d2=[],d3=[];
-  ks.forEach(x=>{const n=x.due?days(D(x.due),TODAY):99; if(n<=0||x.p===1)d1.push(x); else if(n<=2||x.p===2)d2.push(x); else d3.push(x)});
-  const line=(x,i)=>{const th=THREADS.find(t=>t.id===x.thread);const rm=x.rm||'';return `${i+1}. ${clientOf(x.client).name} - ${x.t}${rm?` (${rm})`:''}${x.note?`\n${x.note}`:''}`};
+  ks.forEach(t=>{const n=t.due?diff(t.due,T0):99;if(n<=0||t.p===1)d1.push(t);else if(n<=2||t.p===2)d2.push(t);else d3.push(t)});
+  const line=(t,i)=>`${i+1}. ${C(t.client).name} - ${t.title}${t.note?`\n${t.note}`:''}`;
   return `Lista priorytetów\n\nDzisiaj:\n\n${d1.map(line).join('\n')||'—'}\n\nJutro/pojutrze:\n\n${d2.map(line).join('\n')||'—'}\n\nPrzyszły tydzień:\n\n${d3.map(line).join('\n')||'—'}`;
 }
-function vKrystian(){
-  return `<div class="eyebrow">Generator</div><h1>Lista dla Krystiana</h1><p class="sub">Składana automatycznie z zadań Krystiana u wszystkich klientów: zaległe i pilne → Dzisiaj, termin w 2 dni lub ważne → Jutro/pojutrze, reszta → Przyszły tydzień. Przed wysłaniem możesz poprawić tekst.</p>
-  <div class="grid2"><div><textarea class="krys" id="krysOut" style="min-height:420px" aria-label="Lista priorytetów">${esc(krysText())}</textarea>
-  <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="button" data-copy="krysOut">Kopiuj na Teams</button><button class="btn" type="button" data-toast="Lista wygenerowana na nowo">Odśwież</button></div></div>
-  <section class="panel"><h2>Ta sama lista dla…</h2><div class="list">${['Natalia','Patryk','Michał','Romeo','Zbyszek'].map(n=>`<div class="li"><span class="x">${n}</span><button class="btn ghost" type="button" data-toast="W aplikacji: lista dla ${n}">Generuj</button></div>`).join('')}</div></section></div>`;
-}
-function vTerminy(){
-  const r=[...TERMS].sort((a,b)=>D(a.due)-D(b.due));
-  return `<div class="eyebrow">Rejestr</div><h1>Terminy i certyfikaty</h1><p class="sub">Alerty 30, 14 i 7 dni przed. Po podmianie certu wpisujesz nową datę — kolejny cykl przypomnień ustawia się sam.</p>
-  <div class="tablewrap"><table><thead><tr><th>Data</th><th>Za</th><th>Co</th><th>Rodzaj</th><th>Klient</th></tr></thead><tbody>
-  ${r.map(t=>{const n=days(D(t.due),TODAY);const a=n<=14?'a3':n<=30?'a2':'a1';return `<tr><td class="when">${fmt(t.due)}.${D(t.due).getFullYear()}</td><td><span class="age ${a}">${n} dni</span></td><td>${esc(t.t)}</td><td>${t.kind}</td><td>${cchip(t.client)}</td></tr>`}).join('')}
-  </tbody></table></div>`;
+function vOsoba(){
+  const p=PER(ui.person)||S.people[1];
+  const ks=open().filter(t=>t.who===p.id).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
+  return `<div class="eyebrow">Narzędzia</div><h1>Lista zadań osoby</h1>
+  <p class="sub">Wybierz osobę — lista składa się z jej zadań u wszystkich klientów: zaległe i pilne → Dzisiaj, termin w 2 dni lub ważne → Jutro/pojutrze, reszta → Przyszły tydzień. Tekst możesz poprawić przed wysłaniem.</p>
+  <div class="formrow" style="margin-bottom:14px"><select id="personSel" aria-label="Osoba" style="max-width:340px">${S.people.filter(x=>x.id!=='me').map(x=>`<option value="${x.id}" ${x.id===p.id?'selected':''}>${esc(x.name)} — ${esc(x.role)}</option>`).join('')}</select><button class="btn" type="button" data-newtask="" data-who="${p.id}">＋ Zadanie dla ${esc(p.name.split(' ')[0])}</button></div>
+  <div class="grid2"><div><textarea class="krys" id="personOut" aria-label="Lista priorytetów">${esc(personText(p.id))}</textarea>
+   <div class="formrow" style="margin-top:10px"><button class="btn primary" type="button" data-copy="personOut">Kopiuj na Teams</button><button class="btn" type="button" data-act="regen">Wygeneruj od nowa</button></div></div>
+  <section class="panel"><h2>Zadania (${ks.length})</h2>${ks.map(t=>taskRow(t)).join('')||'<p class="muted">Brak otwartych zadań.</p>'}</section></div>`;
 }
 function vArchiwum(){
-  const ev=[];[...PROJECTS,...THREADS].forEach(t=>t.arch.forEach(a=>ev.push({...a,id:t.id,name:t.name,client:t.client})));
+  const cf=ui.archClient;
+  const done=S.tasks.filter(t=>t.done&&(!cf||t.client===cf)).sort((a,b)=>b.done.localeCompare(a.done));
+  const ev=[];[...S.projects,...S.threads].filter(e=>!cf||e.client===cf).forEach(e=>e.updates.slice(1).forEach(u=>ev.push({...u,e})));
   ev.sort((a,b)=>b.d.localeCompare(a.d));
-  return `<div class="eyebrow">Czarna skrzynka</div><h1>Archiwum update'ów</h1><p class="sub">Gdy nowy update zastępuje poprzedni, stary trafia tutaj (i do osi czasu wątku). Zakończone wątki też lądują w archiwum — nic nie znika.</p>
-  <div class="panel"><div class="arch">${ev.map(e=>`<div class="e"><span class="d">${fmtD(e.d)} · ${e.id}</span><p><button class="linkish" type="button" data-open="${e.id}">${esc(e.name)}</button> — ${esc(e.t)}</p></div>`).join('')}</div></div>`;
+  return `<div class="eyebrow">Czarna skrzynka</div><h1>Archiwum</h1><p class="sub">Wykonane zadania (od następnego dnia znikają z „Dziś” i trafiają tutaj) oraz update'y zastąpione nowszymi. W karcie każdego projektu i wątku jest też jego własne archiwum.</p>
+  <div class="formrow" style="margin-bottom:14px"><div class="seg" role="group" aria-label="Archiwum"><button type="button" data-at="tasks" aria-pressed="${ui.archTab==='tasks'}">Zadania wykonane (${done.length})</button><button type="button" data-at="upd" aria-pressed="${ui.archTab==='upd'}">Update'y (${ev.length})</button></div>
+   <select id="archClient" aria-label="Klient" style="max-width:220px"><option value="">Wszyscy klienci</option>${S.clients.map(c=>`<option value="${c.id}" ${c.id===cf?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>
+  <div class="panel">${ui.archTab==='tasks'?(done.map(t=>taskRow(t)).join('')||'<p class="muted">Jeszcze nic — odhacz coś na „Dziś”.</p>'):
+   `<div class="arch">${ev.map(x=>`<div class="e"><span class="d">${fmtD(x.d)}</span><p><button class="linkish" type="button" data-open="${x.e.id}">${esc(x.e.name)}</button> — ${esc(x.t)}</p></div>`).join('')}</div>`}</div>`;
 }
 
-/* ---------- drawer (wątek / projekt) ---------- */
-function findAny(id){return PROJECTS.find(p=>p.id===id)||THREADS.find(t=>t.id===id)}
+/* ================= drawer ================= */
+function ctxOptions(sel){
+  let h='';S.clients.forEach(c=>{h+=`<option value="${c.id}||" ${sel===c.id+'||'?'selected':''}>${esc(c.name)} — luźne</option>`;
+    S.projects.filter(p=>p.client===c.id).forEach(p=>{h+=`<option value="${c.id}|${p.id}|" ${sel===c.id+'|'+p.id+'|'?'selected':''}>${esc(c.name)} › ${esc(p.name)}</option>`;
+      S.threads.filter(t=>t.project===p.id).forEach(t=>{h+=`<option value="${c.id}|${p.id}|${t.id}" ${sel===c.id+'|'+p.id+'|'+t.id?'selected':''}>${esc(c.name)} › ${esc(p.name)} › ${esc(t.name)}</option>`})});
+    S.threads.filter(t=>t.client===c.id&&!t.project).forEach(t=>{h+=`<option value="${c.id}||${t.id}" ${sel===c.id+'||'+t.id?'selected':''}>${esc(c.name)} › ${esc(t.name)}</option>`})});
+  return h;
+}
 function openDrawer(id){
-  const t=findAny(id); if(!t) return;
-  const isP=!!PROJECTS.find(p=>p.id===id);
-  const inner=isP?THREADS.filter(x=>x.project===id):[];
-  const parent=t.project?PROJECTS.find(p=>p.id===t.project):null;
-  layer(`<div class="scrim" data-close></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="${esc(t.name)}">
-    <button class="close" type="button" data-close aria-label="Zamknij">✕</button>
-    <div class="eyebrow">${isP?'Projekt':'Wątek'} · ${t.id}${parent?` · w projekcie ${esc(parent.name)}`:''}</div>
-    <h3>${esc(t.name)}</h3>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${pill(t.status)} ${cchip(t.client)} ${t.ref?`<span class="chip">${esc(t.ref)}</span>`:''}</div>
-    <dl class="kv" style="margin-top:12px"><dt>Piłka</dt><dd>${esc(t.ball)}</dd><dt>Dalej</dt><dd>${esc(t.next)} · <span class="${whenCls(t.nextDate)}">${t.nextDate?fmtD(t.nextDate):'brak daty — ustaw!'}</span></dd>${t.waitSince?`<dt>Czekamy</dt><dd>${esc(t.waitWho)} od ${fmt(t.waitSince)} (${days(TODAY,D(t.waitSince))} dni)</dd>`:''}</dl>
-    <div class="dsec"><h2>Ostatnia aktualizacja</h2><div class="lastbox"><span class="d">${fmtD(t.last.d)}</span><p>${esc(t.last.t)}</p></div>
-      <form class="addupd" id="fUpd"><label class="who" for="updText">Dodaj update — poprzedni przejdzie do archiwum</label>
-        <textarea id="updText" placeholder="Np. Krystian przesłał wycenę BE, opis na tasku gotowy…" required></textarea>
-        <div class="formrow"><select id="updStatus" aria-label="Status">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${k===t.status?'selected':''}>${v[0]}</option>`).join('')}</select>
-        <input type="text" id="updNext" placeholder="Następny krok" value="${esc(t.next)}" aria-label="Następny krok"></div>
-        <div><button class="btn primary" type="submit">Zapisz update</button></div></form></div>
-    ${isP?`<div class="dsec"><h2>Wątki w projekcie <span class="n">${inner.length}</span></h2><div class="mini">${inner.map(x=>`<button class="minirow" type="button" data-open="${x.id}"><span class="nm">${esc(x.name)}</span>${pill(x.status)}</button>`).join('')}<button class="btn ghost" type="button" data-toast="W aplikacji: nowy wątek w projekcie ${esc(t.name)}">＋ Wątek w projekcie</button></div></div>
-      <div class="dsec"><h2>Papierologia projektu</h2><div class="list">${t.paper.map(x=>`<div class="li"><span class="${whenCls(x.due)}">${fmt(x.due)}</span><span class="x">${esc(x.t)}<br><span class="rule">${esc(x.rule)}</span></span></div>`).join('')}</div></div>`:''}
-    ${!isP?`<div class="dsec"><h2>Zadania <span class="n">${t.tasks.filter(x=>x.done).length}/${t.tasks.length}</span></h2>
-      <div>${t.tasks.map(x=>taskRow({...x,ref:x,client:t.client,thread:null},false)).join('')}</div>
-      <form class="formrow" id="fTask" style="margin-top:8px"><input type="text" id="newTask" placeholder="Nowe zadanie… (np. „podbić Filipa pt”)" aria-label="Nowe zadanie" required><button class="btn" type="submit" style="flex:0 0 auto">Dodaj</button></form></div>`:''}
-    ${t.links.length?`<div class="dsec"><h2>Linki</h2><div class="links">${t.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>`).join('')}</div></div>`:''}
-    <div class="dsec"><details ${t.arch.length?'open':''}><summary class="sumbtn">▸ Archiwum update'ów (${t.arch.length})</summary>
-      <div class="arch" style="margin-top:12px">${t.arch.map(a=>`<div class="e"><span class="d">${fmtD(a.d)}</span><p>${esc(a.t)}</p></div>`).join('')||'<p class="who">Pusto — pojawi się tu każdy zastąpiony update.</p>'}</div></details></div>
-  </aside>`);
-  document.getElementById('fUpd').onsubmit=e=>{e.preventDefault();
-    const txt=document.getElementById('updText').value.trim(); if(!txt) return;
-    t.arch.unshift(t.last); t.last={d:iso(TODAY),t:txt}; t.status=document.getElementById('updStatus').value; t.next=document.getElementById('updNext').value||t.next;
-    refresh(); openDrawer(id); toast('Update zapisany · poprzedni w archiwum');};
-  const ft=document.getElementById('fTask'); if(ft) ft.onsubmit=e=>{e.preventDefault();const v=document.getElementById('newTask').value.trim();if(!v)return;t.tasks.push({t:v,who:'Ja',due:null,p:3,done:false});refresh();openDrawer(id);toast('Dodano zadanie')};
-}
-
-/* ---------- paste update ---------- */
-const SAMPLE=`📌 UPDATE — [INEA-KARIERA] Strona Kariera — 29.10.2026
-(…tekst dla Ciebie od Claude…)
-
-\`\`\`cd-update
-watek: INEA-KARIERA
-data: 2026-10-29
-status: W toku
-pilka: Ja — decyzja o wykonawcy FE
-nastepny_krok: Decyzja o wykonawcy FE + booking
-termin: 2026-10-30
-update: Krystian przesłał wycenę BE. Opis wyceny FE+BE dodany na tasku 93998 razem z akceptacją Janka z 27.10.
-zrobione: Wycena BE | Opis wyceny FE+BE na tasku
-nowe: Booking Niny na Karierę (styczeń) | Ja | 2026-11-09
-\`\`\``;
-const STMAP={'w toku':'toku','czekam na klienta':'klient','czekam na zespół':'zespol','do zrobienia':'zrobic','analiza':'analiza','wstrzymane':'wstrz','zakończone':'ok'};
-function parseUpd(s){
-  const m=s.match(/```cd-update([\s\S]*?)```/); const body=m?m[1]:s; const o={nowe:[]};
-  body.split('\n').forEach(l=>{const i=l.indexOf(':');if(i<0)return;const k=l.slice(0,i).trim().toLowerCase(),v=l.slice(i+1).trim();if(k==='nowe')o.nowe.push(v);else o[k]=v});
-  return o;
-}
-function openPaste(){
-  layer(`<div class="scrim" data-close></div><div class="modal"><div class="box" role="dialog" aria-modal="true" aria-label="Wklej update">
-    <div class="eyebrow">Odbiór transmisji</div><h3 style="font-family:var(--f-hud);font-size:20px;margin:4px 0 6px">Wklej update z Claude</h3>
-    <p class="who" style="margin:0 0 10px">W aplikacji wystarczy skopiować odpowiedź Claude — Centrum samo wykryje update w schowku. Tu wklejony jest przykład.</p>
-    <textarea id="pasteIn" style="min-height:200px;font-family:var(--f-mono);font-size:12px" aria-label="Treść update'u">${esc(SAMPLE)}</textarea>
-    <div style="margin-top:10px"><button class="btn" type="button" id="btnPrev">Pokaż zmiany</button></div>
-    <div id="diff"></div></div></div>`);
-  document.getElementById('btnPrev').onclick=()=>{
-    const o=parseUpd(document.getElementById('pasteIn').value); const t=findAny(o['watek']);
-    const box=document.getElementById('diff');
-    if(!t){box.innerHTML=`<p class="who" style="color:var(--crit)">Nie znaleziono wątku „${esc(o['watek']||'?')}”. Sprawdź kod albo utwórz nowy wątek.</p>`;return}
-    const done=(o.zrobione||'').split('|').map(s=>s.trim()).filter(Boolean);
-    const st=STMAP[(o.status||'').toLowerCase()];
-    box.innerHTML=`<h2 style="margin-top:14px">Plan zmian · ${esc(t.name)}</h2><div class="diff">
-      <div class="dl arc"><b>ARCHIWUM</b><span>Update z ${fmt(t.last.d)} → archiwum</span></div>
-      <div class="dl chg"><b>UPDATE</b><span>${esc(o.update||'')}</span></div>
-      ${st&&st!==t.status?`<div class="dl chg"><b>STATUS</b><span>${ST[t.status][0]} → ${ST[st][0]}</span></div>`:''}
-      ${o.pilka?`<div class="dl chg"><b>PIŁKA</b><span>${esc(o.pilka)}</span></div>`:''}
-      ${o['nastepny_krok']?`<div class="dl chg"><b>DALEJ</b><span>${esc(o['nastepny_krok'])}${o.termin?' · '+fmtD(o.termin):''}</span></div>`:''}
-      ${done.map(d=>`<div class="dl done"><b>ODHACZ</b><span>${esc(d)}</span></div>`).join('')}
-      ${o.nowe.map(n=>`<div class="dl add"><b>NOWE</b><span>${esc(n.split('|').map(s=>s.trim()).join(' · '))}</span></div>`).join('')}
-    </div><div style="display:flex;gap:8px"><button class="btn primary" type="button" id="btnApply">Zastosuj</button><button class="btn" type="button" data-close>Anuluj</button></div>`;
-    document.getElementById('btnApply').onclick=()=>{
-      t.arch.unshift(t.last); t.last={d:o.data||iso(TODAY),t:o.update||''};
-      if(st)t.status=st; if(o.pilka)t.ball=o.pilka; if(o['nastepny_krok'])t.next=o['nastepny_krok']; if(o.termin)t.nextDate=o.termin;
-      if(t.status!=='klient'&&t.status!=='zespol'){delete t.waitSince}
-      done.forEach(d=>{const x=t.tasks.find(k=>k.t.toLowerCase().startsWith(d.toLowerCase().slice(0,12)));if(x)x.done=true});
-      o.nowe.forEach(n=>{const [tt,who,due]=n.split('|').map(s=>s.trim());t.tasks.push({t:tt,who:who||'Ja',due:due||null,p:2,done:false})});
-      closeLayer(); refresh(); openDrawer(t.id); toast('Update zastosowany');
-    };
-  };
-}
-function openQuick(client){
-  layer(`<div class="scrim" data-close></div><div class="modal"><form class="box" id="fQuick" role="dialog" aria-modal="true" aria-label="Szybkie dodawanie">
-    <div class="eyebrow">Szybkie dodawanie · ⌘N z każdego miejsca na Macu</div>
-    <input type="text" id="qIn" style="font-size:17px;margin-top:10px" placeholder="np. INEA: podbić Filipa pt" value="${client?esc(clientOf(client).name)+': ':''}" aria-label="Co dodać">
-    <p class="who" style="margin:8px 0 12px">Klient i data rozpoznają się same. „#INEA-SSL” dopnie do wątku.</p>
-    <div class="formrow"><select id="qKind" aria-label="Rodzaj"><option>Zadanie</option><option>Nowy wątek</option><option>Nowy projekt</option><option>Termin / certyfikat</option><option>Booking</option><option>Obowiązek cykliczny</option></select><button class="btn primary" type="submit" style="flex:0 0 auto">Dodaj</button></div></form></div>`);
-  const i=document.getElementById('qIn');i.focus();i.setSelectionRange(i.value.length,i.value.length);
-  document.getElementById('fQuick').onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v)return;
-    const kind=document.getElementById('qKind').value; const m=v.match(/^(\w+)\s*:\s*(.+)$/); const c=m&&CLIENTS.find(c=>c.name.toLowerCase()===m[1].toLowerCase()); const txt=m?m[2]:v; const cid=c?c.id:'INEA';
-    if(kind==='Nowy wątek'){const id=cid+'-'+(THREADS.length+1);THREADS.push({id,client:cid,name:txt,status:'zrobic',ball:'Ja',next:'Ustalić następny krok',nextDate:null,last:{d:iso(TODAY),t:'Wątek utworzony.'},arch:[],tasks:[],links:[]});closeLayer();state.client=cid;state.view='client';refresh();openDrawer(id)}
-    else if(kind==='Nowy projekt'){const id=cid+'-P'+(PROJECTS.length+1);PROJECTS.push({id,client:cid,name:txt,ref:'nowy',status:'zrobic',ball:'Ja',next:'Ustalić zakres',nextDate:null,last:{d:iso(TODAY),t:'Projekt utworzony.'},arch:[],links:[],paper:[],tasks:[]});closeLayer();state.client=cid;state.view='client';refresh()}
-    else {const pt=/\bpt\b/.test(txt)?'2026-10-30':/\bjutro\b/.test(txt)?'2026-10-29':null;LOOSE.push({client:cid,t:txt.replace(/\b(pt|jutro)\b/,'').trim(),who:'Ja',due:pt,p:2,done:false});closeLayer();refresh();toast('Dodano do '+clientOf(cid).name)}
-  };
-}
-function openSettings(){
-  layer(`<div class="scrim" data-close></div><div class="modal"><div class="box" role="dialog" aria-modal="true" aria-label="Ustawienia">
-    <div class="eyebrow">Ustawienia</div><h3 style="font-family:var(--f-hud);font-size:20px;margin:4px 0 12px">Powiadomienia i kalendarz</h3>
-    <div class="settings">
-      <label class="toggle"><input type="checkbox" checked id="s1"><span><b>Kalendarz macOS</b> — terminy w osobnym kalendarzu „Centrum Dowodzenia”<small>Zadania z datą, papierologia i rejestr terminów jako wydarzenia całodniowe z alertem. Synchronizują się przez iCloud na iPhone'a. Zmiana daty w aplikacji = zmiana w kalendarzu.</small></span></label>
-      <label class="toggle"><input type="checkbox" checked id="s2"><span><b>Poranny raport o 8:45</b><small>„3 zaległe, 4 na dziś, 2 wątki bez sygnału”.</small></span></label>
-      <label class="toggle"><input type="checkbox" checked id="s3"><span><b>Przypomnienia o terminach</b><small>Domyślnie 2 dni przed i w dniu terminu; dla certyfikatów 30/14/7 dni.</small></span></label>
-      <label class="toggle"><input type="checkbox" checked id="s4"><span><b>Sygnał utracony</b><small>Powiadom, gdy wątek nie ma update'u od 7 dni albo nie ma daty następnego kroku.</small></span></label>
-      <label class="toggle"><input type="checkbox" checked id="s5"><span><b>Uruchamiaj przy starcie Maca</b><small>Ikonka radaru na pasku menu z licznikiem na dziś.</small></span></label>
+  const e=ENT(id);if(!e)return;const isP=!!P(id);
+  const color=isP?e.color:(e.project?P(e.project).color:C(e.client).color);
+  const tk=S.tasks.filter(t=>(isP?(t.project===id&&!t.thread):t.thread===id)&&t.cat!=='pap'&&(!t.done||t.done===TODAY()));
+  const pap=S.tasks.filter(t=>t.project===id&&t.cat==='pap'&&!t.done&&isP);
+  const inner=isP?S.threads.filter(t=>t.project===id):[];
+  const fx=isP?S.booking.fixed.filter(f=>f.project===id):[];
+  const nd=isP?S.booking.needs.filter(n=>n.project===id&&n.week>=monday(TODAY())):[];
+  layer(`<div class="scrim" data-close></div><aside class="drawer c-${color}" role="dialog" aria-modal="true" aria-label="${esc(e.name)}">
+   <div class="dhd"><button class="close" type="button" data-close aria-label="Zamknij">✕</button>
+    <div class="eyebrow" style="color:var(--ci,var(--accent))">${isP?'Projekt':'Wątek'} · ${e.id}</div>
+    <input class="title" type="text" value="${esc(e.name)}" data-ef="name" aria-label="Nazwa" style="width:calc(100% - 40px)">
+    <div class="formrow" style="margin-top:6px">${crumbs({client:e.client,project:e.project||null})}</div>
+   </div>
+   <div class="dbody">
+    <div class="dsec formgrid">
+     <label class="f">Status<select data-ef="status">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${k===e.status?'selected':''}>${v}</option>`).join('')}</select></label>
+     ${isP?`<label class="f">Kolor projektu<span class="palette">${PAL.map(c=>`<button type="button" class="c-${c}" data-color="${c}" aria-pressed="${c===e.color}" aria-label="${c}"></button>`).join('')}</span></label>`:`<label class="f">Deadline<input type="date" value="${e.deadline||''}" data-ef="deadline"></label>`}
+     <div class="formrow full">${e.status==='pause'?`<button class="btn sm" type="button" data-setst="prog">Wznów</button>`:`<button class="btn sm" type="button" data-setst="pause">Wstrzymaj</button>`}${e.status==='done'?`<button class="btn sm" type="button" data-setst="prog">Otwórz ponownie</button>`:`<button class="btn sm" type="button" data-setst="done">Zamknij</button>`}${!isP?`<button class="btn sm" type="button" data-toproj="${id}">Zmień w projekt</button>`:''}</div>
     </div>
-    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="button" id="btnNotif">Podgląd powiadomienia</button><button class="btn" type="button" data-close>Zamknij</button></div></div></div>`);
-  document.getElementById('btnNotif').onclick=()=>{closeLayer();notif('Centrum Dowodzenia · jutro','INEA · Mail do Filipa i Krzysztofa ws. certu SSL (wygasa 12.11)')};
+    <div class="dsec"><h2>Opis i notatki</h2><textarea data-ef="desc" placeholder="Opcjonalnie: zakres, ustalenia, ważne informacje…" style="margin-top:8px">${esc(e.desc||'')}</textarea>
+     <div class="links" style="margin-top:8px">${(e.links||[]).map((l,i)=>`<a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>`).join('')}<button class="btn sm ghost" type="button" data-addlink="${id}">＋ Link / plik</button></div></div>
+    <div class="dsec"><h2>Ostatnia aktualizacja</h2>
+     ${e.updates[0]?`<div class="lastbox" style="margin-top:8px"><span class="d">${fmtD(e.updates[0].d)}</span><p>${esc(e.updates[0].t)}</p></div>`:'<p class="muted">Brak.</p>'}
+     <form class="stack" id="fUpd" style="gap:8px;margin-top:10px"><label class="f">Nowy update — poprzedni przejdzie do archiwum<textarea id="updText" required placeholder="Co się wydarzyło?"></textarea></label>
+      <div class="formrow"><input type="date" id="updDate" value="${TODAY()}" aria-label="Data update'u" style="max-width:170px"><button class="btn primary" type="submit">Zapisz update</button></div></form></div>
+    ${isP?`<div class="dsec"><div class="sechead"><h2>Wątki w projekcie <span class="n">${inner.length}</span></h2><button class="plus" type="button" data-newthread="${id}" aria-label="Nowy wątek w projekcie">＋</button></div>
+      <div class="inner">${inner.map(t=>`<button class="minirow" type="button" data-open="${t.id}"><span class="nm">${esc(t.name)}</span>${pill(t.status)}</button>`).join('')||'<p class="muted">Brak. Wątek = większa sprawa w projekcie, którą trzeba dopilnować (np. testy paczki, plan wdrożeń).</p>'}</div></div>`:''}
+    <div class="dsec"><div class="sechead"><h2>Zadania <span class="n">${tk.filter(t=>!t.done).length}</span></h2><button class="plus" type="button" data-newtask="" data-ctx="${id}" aria-label="Nowe zadanie">＋</button></div>${tk.map(t=>taskRow(t,{noCtx:true})).join('')||'<p class="muted">Brak otwartych zadań.</p>'}</div>
+    ${isP?`<div class="dsec"><div class="sechead"><h2>Papierologia projektu <span class="n">${pap.length}</span></h2><button class="plus" type="button" data-newpap="${e.client}" data-ctx="${id}" aria-label="Nowy obowiązek">＋</button></div>${pap.map(t=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px">${taskRow(t,{noCtx:true})}${t.mail?`<button class="btn sm" type="button" data-mail="${t.id}">Mail</button>`:'<span></span>'}</div>`).join('')||'<p class="muted">Brak.</p>'}</div>
+     <div class="dsec"><div class="sechead"><h2>Booking projektu</h2><button class="plus" type="button" data-addneed="${e.client}" data-ctx="${id}" aria-label="Dodaj potrzebę">＋</button></div><div class="list">${fx.map(f=>`<div class="li"><span class="x"><b>${esc(pname(f.person))}</b> · stały</span><span class="rule">${f.md??'?'} MD/tydz.</span></div>`).join('')}${nd.map(n=>`<div class="li"><span class="x"><b>${esc(pname(n.person))}</b> — ${esc(n.note)}</span><span class="rule">tydz. ${fmt(n.week)} · ${n.md??'?'} MD · ${n.status}</span></div>`).join('')||(!fx.length?'<p class="muted">Brak.</p>':'')}</div></div>`:''}
+    <div class="dsec"><details ${e.updates.length>1?'open':''}><summary class="sumbtn">▸ Archiwum update'ów (${Math.max(0,e.updates.length-1)})</summary>
+     <div class="arch" style="margin-top:12px">${e.updates.slice(1).map(u=>`<div class="e"><span class="d">${fmtD(u.d)}</span><p>${esc(u.t)}</p></div>`).join('')||'<p class="muted">Pusto — trafi tu każdy zastąpiony update.</p>'}</div></details></div>
+   </div></aside>`);
+  ui.drawer=id;
+  document.getElementById('fUpd').onsubmit=ev=>{ev.preventDefault();const t=document.getElementById('updText').value.trim();if(!t)return;e.updates.unshift({d:document.getElementById('updDate').value||TODAY(),t});e.updates.sort((a,b)=>b.d.localeCompare(a.d));commit();openDrawer(id);toast('Update zapisany · poprzedni w archiwum')};
+}
+function setStatus(e,st){if(e.status!==st){e.status=st;e.since=TODAY()}}
+
+/* ================= modals ================= */
+function modal(html,lv){if(!lv)lv=document.querySelector('.drawer')?2:1;document.getElementById(lv===2?'layer2':'layer').innerHTML=`<div class="scrim" data-close></div><div class="modal"><div class="box" role="dialog" aria-modal="true">${html}</div></div>`}
+function closeModal(){if(document.getElementById('layer2').innerHTML)closeLayer(2);else closeLayer()}
+function taskEditor(t,isNew){
+  const ctx=(t.client||'ORL')+'|'+(t.project||'')+'|'+(t.thread||'');
+  const r=t.recur||{k:'mday',n:10};
+  modal(`<div class="eyebrow">${isNew?'Nowe':'Edycja'} · ${t.cat==='pap'?'papierologia':t.cat==='term'?'termin':'zadanie'}</div><h3>${isNew?'Dodaj':'Edytuj'}</h3>
+  <form id="fTask" class="formgrid">
+   <label class="f full">Tytuł<input type="text" id="tTitle" value="${esc(t.title||'')}" required></label>
+   <label class="f full">Gdzie<select id="tCtx">${ctxOptions(ctx)}</select></label>
+   <label class="f">Rodzaj<select id="tCat"><option value="task" ${t.cat==='task'?'selected':''}>Zadanie</option><option value="pap" ${t.cat==='pap'?'selected':''}>Papierologia / cykliczne</option><option value="term" ${t.cat==='term'?'selected':''}>Termin / certyfikat</option></select></label>
+   <label class="f">Data / deadline<input type="date" id="tDue" value="${t.due||''}"></label>
+   <label class="f">Kto<select id="tWho">${S.people.map(p=>`<option value="${p.id}" ${p.id===t.who?'selected':''}>${p.id==='me'?'Ja':esc(p.name)}</option>`).join('')}</select></label>
+   <label class="f">Priorytet<select id="tP"><option value="3" ${t.p==3?'selected':''}>Normalny</option><option value="2" ${t.p==2?'selected':''}>Ważny</option><option value="1" ${t.p==1?'selected':''}>Pilny</option></select></label>
+   <label class="f full">Notatka / link<textarea id="tNote" style="min-height:52px">${esc(t.note||'')}</textarea></label>
+   <label class="f">Przypomnienie<select id="tLead">${[[ [0],'w dniu terminu'],[[1],'1 dzień przed'],[[2],'2 dni przed'],[[3],'3 dni przed'],[[7],'tydzień przed'],[[30,14,7],'30 / 14 / 7 dni przed']].map(o=>`<option value="${o[0].join(',')}" ${(t.lead||[2]).join(',')===o[0].join(',')?'selected':''}>${o[1]}</option>`).join('')}</select></label>
+   <div id="papBox" class="full formgrid" ${t.cat==='pap'?'':'hidden'} style="border-top:1px solid var(--line);padding-top:10px">
+    <label class="f">Powtarzanie<select id="rK">${[['','nie powtarzaj'],['mday','co miesiąc, dnia…'],['wbe','X dni roboczych przed końcem miesiąca'],['lastw','ostatni dzień roboczy miesiąca'],['firstw','pierwszy dzień roboczy miesiąca'],['q','co kwartał, dnia…'],['y','co roku'],['w','co tydzień']].map(o=>`<option value="${o[0]}" ${(t.recur?r.k:'')===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label>
+    <label class="f">Dzień / liczba dni<input type="number" id="rN" min="1" max="31" value="${r.n||''}"></label>
+    <p class="muted full" style="margin:0">Weekendy i święta przesuwają termin na poprzedni dzień roboczy. Po odhaczeniu pojawi się następne wystąpienie.</p>
+    <label class="f full">Kolejne kroki po wykonaniu (jeden na linię: „tytuł | za ile dni roboczych”)<textarea id="tFollow" style="min-height:60px" placeholder="Czekać na podpisane PO → SharePoint | 3">${esc((t.follow||[]).map(f=>f[0]+' | '+f[1]).join('\n'))}</textarea></label>
+    <label class="f full">Szablon maila — temat<input type="text" id="mSubj" value="${esc(t.mail?t.mail.subj:'')}" placeholder="np. Raport za {POPRZEDNI_MIESIĄC} {ROK}"></label>
+    <label class="f full">Szablon maila — treść<textarea id="mBody" placeholder="Miesiące wpiszą się same: {MIESIĄC}, {POPRZEDNI_MIESIĄC}, {NASTĘPNY_MIESIĄC}, {ROK}">${esc(t.mail?t.mail.body:'')}</textarea></label>
+   </div>
+   <div class="formrow full" style="margin-top:6px"><button class="btn primary" type="submit">Zapisz</button><button class="btn" type="button" data-close>Anuluj</button><span style="flex:1"></span>${isNew?'':`<button class="btn danger" type="button" id="tDel">Usuń</button>`}</div>
+  </form>`);
+  document.getElementById('tCat').onchange=ev=>{document.getElementById('papBox').hidden=ev.target.value!=='pap'};
+  document.getElementById('fTask').onsubmit=ev=>{ev.preventDefault();
+    const [c,p,th]=document.getElementById('tCtx').value.split('|');
+    Object.assign(t,{title:document.getElementById('tTitle').value.trim(),client:c,project:p||null,thread:th||null,cat:document.getElementById('tCat').value,due:document.getElementById('tDue').value||null,who:document.getElementById('tWho').value,p:+document.getElementById('tP').value,note:document.getElementById('tNote').value,lead:document.getElementById('tLead').value.split(',').map(Number)});
+    if(t.cat==='pap'){const k=document.getElementById('rK').value;const n=+document.getElementById('rN').value||1;
+      t.recur=k?{k,n,m0:D(t.due||TODAY()).getMonth()%3,m:D(t.due||TODAY()).getMonth(),dow:D(t.due||TODAY()).getDay()}:null;
+      if(t.recur&&!t.due)t.due=nextOcc(t.recur,add(TODAY(),-1));
+      t.follow=document.getElementById('tFollow').value.split('\n').map(l=>l.split('|').map(s=>s.trim())).filter(a=>a[0]).map(a=>[a[0],+a[1]||1]);
+      const ms=document.getElementById('mSubj').value.trim(),mb=document.getElementById('mBody').value.trim();t.mail=(ms||mb)?{subj:ms,body:mb}:null}
+    if(isNew)S.tasks.push(t);closeModal();commit();toast(isNew?'Dodano':'Zapisano')};
+  const del=document.getElementById('tDel');if(del)del.onclick=()=>{S.tasks=S.tasks.filter(x=>x!==t);closeModal();commit();toast('Usunięto')};
+}
+function newTask(o){const t={id:uid(),title:'',cat:'task',who:'me',p:3,note:'',done:null,due:null,client:ui.client||'ORL',project:null,thread:null,lead:[2],...o};
+  if(o.ctx){const e=ENT(o.ctx);if(e){t.client=e.client;if(P(o.ctx))t.project=o.ctx;else{t.thread=o.ctx;t.project=e.project||null}}else if(C(o.ctx))t.client=o.ctx}
+  delete t.ctx;taskEditor(t,true)}
+function entEditor(kind,client,project){
+  modal(`<div class="eyebrow">Nowy ${kind==='p'?'projekt':'wątek'}</div><h3>${kind==='p'?'Projekt':'Wątek'}${project?' w projekcie '+esc(P(project).name):''}</h3>
+  <p class="muted" style="margin-top:-6px">${kind==='p'?'Projekt = większy temat z własnymi wątkami, papierologią i bookingiem (np. TradeDoubler).':'Wątek = sprawa do dopilnowania: ma status, update\'y, zadania i opcjonalny deadline.'}</p>
+  <form id="fEnt" class="formgrid">
+   <label class="f full">Nazwa<input type="text" id="eName" required></label>
+   <label class="f">Klient<select id="eClient" ${project?'disabled':''}>${S.clients.map(c=>`<option value="${c.id}" ${c.id===client?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
+   <label class="f">Kod (do Claude)<input type="text" id="eCode" placeholder="np. ORL-TD"></label>
+   <label class="f">Status<select id="eSt">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${k==='todo'?'selected':''}>${v}</option>`).join('')}</select></label>
+   ${kind==='p'?`<label class="f">Kolor<select id="eCol">${PAL.map(c=>`<option>${c}</option>`).join('')}</select></label>`:`<label class="f">Deadline (opcjonalnie)<input type="date" id="eDl"></label>`}
+   <label class="f full">Opis (opcjonalnie)<textarea id="eDesc"></textarea></label>
+   <div class="formrow full"><button class="btn primary" type="submit">Utwórz</button><button class="btn" type="button" data-close>Anuluj</button></div></form>`);
+  document.getElementById('fEnt').onsubmit=ev=>{ev.preventDefault();
+    const cl=project?P(project).client:document.getElementById('eClient').value;
+    const id=(document.getElementById('eCode').value.trim()||cl+'-'+Math.random().toString(36).slice(2,5)).toUpperCase();
+    const base={id,client:cl,name:document.getElementById('eName').value.trim(),status:document.getElementById('eSt').value,since:TODAY(),desc:document.getElementById('eDesc').value,links:[],updates:[{d:TODAY(),t:kind==='p'?'Projekt utworzony.':'Wątek utworzony.'}]};
+    if(kind==='p')S.projects.push({...base,color:document.getElementById('eCol').value});else S.threads.push({...base,project:project||null,deadline:document.getElementById('eDl').value||null});
+    closeModal();commit();openDrawer(id)};
+}
+function quickUpd(id){const e=ENT(id);
+  modal(`<div class="eyebrow">Szybki update · ${esc(e.id)}</div><h3>${esc(e.name)}</h3>
+   <form id="fQ" class="stack" style="gap:10px"><textarea id="qT" required placeholder="Co się wydarzyło?"></textarea>
+   <div class="formrow"><input type="date" id="qD" value="${TODAY()}" aria-label="Data" style="max-width:170px"><select id="qS" aria-label="Status" style="max-width:240px">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${k===e.status?'selected':''}>${v}</option>`).join('')}</select><button class="btn primary" type="submit">Zapisz</button></div></form>`);
+  document.getElementById('qT').focus();
+  document.getElementById('fQ').onsubmit=ev=>{ev.preventDefault();e.updates.unshift({d:document.getElementById('qD').value||TODAY(),t:document.getElementById('qT').value.trim()});e.updates.sort((a,b)=>b.d.localeCompare(a.d));setStatus(e,document.getElementById('qS').value);closeModal();commit();toast('Update zapisany · poprzedni w archiwum')};
+}
+function fillMail(s,due){const d=D(due||TODAY());const m=d.getMonth(),y=d.getFullYear();
+  return s.replaceAll('{MIESIĄC}',MON[m]).replaceAll('{POPRZEDNI_MIESIĄC}',MON[(m+11)%12]).replaceAll('{NASTĘPNY_MIESIĄC}',MON[(m+1)%12]).replaceAll('{ROK_NASTĘPNY}',m===11?y+1:y).replaceAll('{ROK}',m===0&&s.includes('{POPRZEDNI_MIESIĄC}')?y-1:y)}
+function mailModal(t){
+  modal(`<div class="eyebrow">Mail z szablonu · termin ${fmt(t.due)}</div><h3>${esc(t.title)}</h3>
+   <label class="f">Temat<input type="text" id="mS" value="${esc(fillMail(t.mail.subj,t.due))}"></label>
+   <label class="f" style="margin-top:10px">Treść<textarea id="mB" style="min-height:200px">${esc(fillMail(t.mail.body,t.due))}</textarea></label>
+   <p class="muted">Miesiące wpisały się same na podstawie terminu. Szablon zmienisz w edycji obowiązku.</p>
+   <div class="formrow"><button class="btn" type="button" data-copy="mS">Kopiuj temat</button><button class="btn primary" type="button" data-copy="mB">Kopiuj treść</button><button class="btn" type="button" data-toast="W aplikacji: nowy mail w Outlooku z tym tematem i treścią">Otwórz w Outlooku</button></div>`);
+}
+function addMenu(btn,client){
+  const r=btn.getBoundingClientRect();const c=client||ui.client;
+  const items=[['task','Zadanie','termin, osoba, priorytet'],['pap','Papierologia / cykliczne','raport, PO, mail co miesiąc'],['term','Termin / certyfikat','alert 30/14/7 dni'],['upd','Update','do projektu lub wątku'],['thread','Wątek','sprawa do dopilnowania'],['project','Projekt','większy temat z wątkami'],['need','Potrzeba bookingowa','na najbliższy booking']];
+  document.getElementById('layer').innerHTML=`<div class="scrim" data-close style="background:transparent"></div><div class="menu" style="top:${Math.min(r.bottom+6,innerHeight-380)}px;left:${Math.max(8,Math.min(r.left,innerWidth-240))}px">${items.map(i=>`<button type="button" data-add="${i[0]}" data-client="${c||''}">${i[1]}<small>${i[2]}</small></button>`).join('')}</div>`;
+}
+function pickEntity(cb,client){
+  const ents=[...S.projects,...S.threads].filter(e=>isOpen(e)&&(!client||e.client===client));
+  modal(`<div class="eyebrow">Update</div><h3>Do którego projektu lub wątku?</h3><div class="inner">${ents.map(e=>`<button class="minirow" type="button" data-pick="${e.id}"><span class="nm">${esc(C(e.client).name)} › ${esc(e.name)}</span>${pill(e.status)}</button>`).join('')}</div>`);
+  ui.pick=cb;
+}
+function needEditor(o){
+  const n={id:uid(),person:'kk',client:o.client||ui.client||'ORL',project:o.ctx&&P(o.ctx)?o.ctx:null,md:1,week:add(monday(TODAY()),7),note:'',status:'zebrane'};
+  modal(`<div class="eyebrow">Booking</div><h3>Nowa potrzeba</h3><form id="fN" class="formgrid">
+   <label class="f">Osoba<select id="nP">${S.people.filter(p=>p.id!=='me').map(p=>`<option value="${p.id}">${esc(p.name)} — ${esc(p.role)}</option>`).join('')}</select></label>
+   <label class="f">Klient / projekt<select id="nW">${S.clients.map(c=>`<option value="${c.id}|" ${c.id===n.client&&!n.project?'selected':''}>${esc(c.name)}</option>`+S.projects.filter(p=>p.client===c.id).map(p=>`<option value="${c.id}|${p.id}" ${p.id===n.project?'selected':''}>${esc(c.name)} › ${esc(p.name)}</option>`).join('')).join('')}</select></label>
+   <label class="f">Tydzień<select id="nWk">${[0,1,2,3,4,5].map(i=>{const w=add(monday(TODAY()),i*7);return `<option value="${w}" ${w===n.week?'selected':''}>tydz. ${fmt(w)}</option>`}).join('')}</select></label>
+   <label class="f">MD<input type="number" id="nMd" step="0.5" min="0" value="1"></label>
+   <label class="f full">Na co<input type="text" id="nNote" required placeholder="np. testy paczki 1"></label>
+   <div class="formrow full"><button class="btn primary" type="submit">Dodaj</button><button class="btn" type="button" data-close>Anuluj</button></div></form>`);
+  document.getElementById('fN').onsubmit=ev=>{ev.preventDefault();const [c,p]=document.getElementById('nW').value.split('|');Object.assign(n,{person:document.getElementById('nP').value,client:c,project:p||null,week:document.getElementById('nWk').value,md:+document.getElementById('nMd').value,note:document.getElementById('nNote').value});S.booking.needs.push(n);closeModal();commit();toast('Dodano do bookingu')};
+}
+/* ---- paste ---- */
+const STMAP=Object.fromEntries(Object.entries(ST).map(([k,v])=>[v.toLowerCase(),k]));
+function sampleFor(){
+  const pool=[...S.projects,...S.threads].filter(e=>isOpen(e)&&(!ui.client||e.client===ui.client));
+  const e=(ui.drawer&&ENT(ui.drawer))||pool[0]||S.projects[0];
+  const tk=open().filter(t=>t.project===e.id||t.thread===e.id)[0];
+  return `📌 UPDATE — [${e.id}] ${e.name} — ${fmt(TODAY())}.${D(TODAY()).getFullYear()}
+Status: ${ST[e.status]}
+Od ostatniego update'u: (krótki tekst od Claude, który czytasz i sprawdzasz)
+
+\`\`\`cd
+kod: ${e.id}
+data: ${TODAY()}
+status: W toku
+update: Przykładowy update wklejony z Claude — tu będzie 2–3 zdania o tym, co się wydarzyło od poprzedniego /update.
+zrobione: ${tk?tk.title:''}
+nowe: Przykładowe nowe zadanie | ${add(TODAY(),2)} | Ja
+\`\`\``;
+}
+function parseUpd(s){const m=s.match(/```cd([\s\S]*?)```/);const body=m?m[1]:s;const o={nowe:[]};
+  body.split('\n').forEach(l=>{const i=l.indexOf(':');if(i<0)return;const k=l.slice(0,i).trim().toLowerCase(),v=l.slice(i+1).trim();if(k==='nowe')o.nowe.push(v);else o[k]=v});return o}
+function pasteModal(){
+  modal(`<div class="eyebrow">Odbiór transmisji</div><h3>Wklej update z Claude</h3>
+   <div class="steps"><div><b>1</b>W rozmowie w projekcie Claude (np. „Fabrity - Orlen”) napisz <b style="display:inline">/update</b>.</div><div><b>2</b>Przeczytaj, czy się zgadza. Kliknij „Kopiuj” pod odpowiedzią.</div><div><b>3</b>Wróć tutaj. W aplikacji update wykryje się sam ze schowka — w makiecie wklej go poniżej.</div></div>
+   <p class="muted" style="margin:0 0 8px">Aplikacja rozpoznaje projekt lub wątek po kodzie (np. <code>ORL-TD</code>) — dlatego działa z dowolnego miejsca. Poniżej przykład dla ${ui.client?esc(C(ui.client).name):'pierwszego projektu'}.</p>
+   <textarea id="pasteIn" style="min-height:190px;font-family:var(--f-mono);font-size:12px" aria-label="Treść update'u">${esc(sampleFor())}</textarea>
+   <div class="formrow" style="margin-top:10px"><button class="btn" type="button" id="btnPrev">Pokaż, co się zmieni</button></div><div id="diffBox"></div>`);
+  document.getElementById('btnPrev').onclick=()=>{
+    const o=parseUpd(document.getElementById('pasteIn').value);const e=ENT((o.kod||'').toUpperCase());const box=document.getElementById('diffBox');
+    if(!e){box.innerHTML=`<p style="color:var(--crit)">Nie znaleziono kodu „${esc(o.kod||'?')}”. Sprawdź kod albo utwórz projekt/wątek z tym kodem.</p>`;return}
+    const st=STMAP[(o.status||'').toLowerCase()];const dn=(o.zrobione||'').split('|').map(s=>s.trim()).filter(Boolean);
+    box.innerHTML=`<h2 style="margin-top:14px">${esc(C(e.client).name)} › ${esc(e.name)}</h2><div class="diff">
+     ${e.updates[0]?`<div class="dl arc"><b>ARCHIWUM</b><span>update z ${fmt(e.updates[0].d)} → archiwum</span></div>`:''}
+     <div class="dl chg"><b>UPDATE</b><span>${esc(o.update||'')}</span></div>
+     ${st&&st!==e.status?`<div class="dl chg"><b>STATUS</b><span>${ST[e.status]} → ${ST[st]}</span></div>`:''}
+     ${dn.map(d=>`<div class="dl dn"><b>ODHACZ</b><span>${esc(d)}</span></div>`).join('')}
+     ${o.nowe.map(n=>`<div class="dl add"><b>NOWE</b><span>${esc(n.split('|').map(s=>s.trim()).join(' · '))}</span></div>`).join('')}</div>
+     <div class="formrow"><button class="btn primary" type="button" id="btnApply">Zastosuj</button><button class="btn" type="button" data-close>Anuluj</button></div>`;
+    document.getElementById('btnApply').onclick=()=>{
+      e.updates.unshift({d:o.data||TODAY(),t:o.update||''});if(st)setStatus(e,st);
+      dn.forEach(d=>{const t=open().find(k=>(k.thread===e.id||k.project===e.id)&&k.title.toLowerCase().startsWith(d.toLowerCase().slice(0,14)));if(t)complete(t)});
+      o.nowe.forEach(n=>{const [tt,due,who]=n.split('|').map(s=>s.trim());const pid=(S.people.find(p=>who&&p.name.toLowerCase().startsWith(who.toLowerCase()))||{id:'me'}).id;S.tasks.push({id:uid(),title:tt,cat:'task',who:pid,p:2,note:'',done:null,due:due||null,client:e.client,project:P(e.id)?e.id:(e.project||null),thread:P(e.id)?null:e.id,lead:[2]})});
+      closeModal();commit();openDrawer(e.id);toast('Update zastosowany')};
+  };
+}
+function settings(){
+  modal(`<div class="eyebrow">Ustawienia</div><h3>Powiadomienia i kalendarz</h3><div class="stack" style="gap:10px">
+   <label class="toggle"><input type="checkbox" checked><span><b>Kalendarz macOS</b><small>Wszystko z datą trafia do osobnego kalendarza „Centrum Dowodzenia” (wydarzenia całodniowe z alertem). Zmiana daty tutaj = zmiana w kalendarzu. Synchronizuje się przez iCloud na iPhone'a.</small></span></label>
+   <label class="toggle"><input type="checkbox" checked><span><b>Poranny raport o 8:45</b><small>„3 zaległe, 6 na dziś, 2 wątki bez sygnału”.</small></span></label>
+   <label class="toggle"><input type="checkbox" checked><span><b>Przypomnienia o terminach</b><small>Wg ustawienia w zadaniu (np. 2 dni przed, 30/14/7 dla certyfikatów).</small></span></label>
+   <label class="toggle"><input type="checkbox" checked><span><b>Sygnał utracony</b><small>Gdy projekt/wątek nie ma zadania z datą albo update'u od 7 dni.</small></span></label>
+   <label class="toggle"><input type="checkbox" checked><span><b>Uruchamiaj przy starcie Maca</b><small>Ikonka radaru na pasku menu z licznikiem na dziś.</small></span></label>
+  </div>
+  <h2 style="margin:18px 0 8px">Makieta</h2>
+  <div class="formrow"><button class="btn" type="button" data-act="notifdemo">Podgląd powiadomienia</button><button class="btn" type="button" data-act="nextday">Symuluj następny dzień</button><button class="btn danger" type="button" data-act="reset">Przywróć dane przykładowe</button></div>
+  <p class="muted">„Symuluj następny dzień” pokazuje, jak zrobione dziś zadania znikają z „Dziś” i trafiają do archiwum.</p>`);
 }
 
-/* ---------- plumbing ---------- */
+/* ================= actions ================= */
+function complete(t){
+  t.done=TODAY();
+  if(t.spawned)return;
+  const sp=[];
+  if(t.recur){const n={...t,id:uid(),done:null,spawned:null,due:nextOcc(t.recur,t.due||TODAY())};delete n.after;S.tasks.push(n);sp.push(n.id)}
+  (t.follow||[]).forEach(f=>{const n={id:uid(),title:f[0],cat:'task',who:'me',p:2,note:'',done:null,due:addWork(TODAY(),f[1]),client:t.client,project:t.project,thread:t.thread,lead:[1],after:t.title};S.tasks.push(n);sp.push(n.id)});
+  t.spawned=sp;
+}
+function uncomplete(t){t.done=null;if(t.spawned){S.tasks=S.tasks.filter(x=>!(t.spawned.includes(x.id)&&!x.done));t.spawned=null}}
+function toggleDone(id){const t=S.tasks.find(x=>x.id===id);if(!t)return;
+  if(t.done){uncomplete(t);commit();toast('Cofnięto')}
+  else{complete(t);commit();const extra=(t.spawned||[]).length;toast(`Zrobione ✓${t.recur?' · następne: '+fmt(S.tasks.find(x=>x.id===t.spawned[0]).due):''}${extra>(t.recur?1:0)?' · + kolejne kroki':''}`,()=>{uncomplete(t);commit()})}}
+function commit(){save();refresh();if(ui.drawer&&document.querySelector('.drawer'))openDrawer(ui.drawer)}
+
+/* ================= plumbing ================= */
 function layer(h){document.getElementById('layer').innerHTML=h}
-function closeLayer(){document.getElementById('layer').innerHTML=''}
-let tt;function toast(m){clearTimeout(tt);let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=m;tt=setTimeout(()=>el.remove(),2600)}
+function closeLayer(lv){if(lv===2){document.getElementById('layer2').innerHTML='';return}document.getElementById('layer').innerHTML='';ui.drawer=null}
+let tt;function toast(m,undo){clearTimeout(tt);let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.innerHTML=`<span>${esc(m)}</span>${undo?'<button type="button" id="tUndo">Cofnij</button>':''}`;if(undo)document.getElementById('tUndo').onclick=()=>{undo();el.remove();toast('Cofnięto')};tt=setTimeout(()=>el.remove(),undo?5000:2600)}
 function notif(t,b){const el=document.createElement('div');el.className='notif';el.setAttribute('role','status');el.innerHTML=`<div class="ic"><svg width="20" height="20" viewBox="0 0 34 34"><circle cx="17" cy="17" r="14" fill="none" stroke="var(--accent-ink)" stroke-width="2"/><path d="M17 17 L17 3 A14 14 0 0 1 29 10 Z" fill="var(--accent-ink)" fill-opacity=".6"/></svg></div><div><div class="tt">${esc(t)}</div><div class="bd">${esc(b)}</div></div>`;document.body.appendChild(el);setTimeout(()=>el.remove(),5000)}
 function refresh(){
-  REFS.length=0; renderNav();
-  const v=document.getElementById('view');
-  v.innerHTML= state.client?vClient(state.client): ({dzis:vDzis,czekamy:vCzekamy,papier:vPapier,booking:vBooking,krystian:vKrystian,terminy:vTerminy,archiwum:vArchiwum}[state.view]||vDzis)();
-  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===state.theme));
+  renderNav();const v=document.getElementById('view');
+  v.innerHTML=ui.client?vClient(ui.client):({dzis:vDzis,tydzien:vTydzien,dalej:vDalej,kalendarz:vKalendarz,czekamy:vCzekamy,papier:vPapier,booking:vBooking,osoba:vOsoba,archiwum:vArchiwum}[ui.view]||vDzis)();
+  document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===ui.theme));
+  const tl=document.getElementById('tl'),tdy=document.getElementById('tlToday');if(tl&&tdy)tl.scrollLeft=Math.max(0,tdy.offsetLeft-tl.offsetLeft-40);
 }
-function applyTheme(){const r=document.documentElement;if(state.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',state.theme)}
-document.addEventListener('click',e=>{
-  const n=e.target.closest('[data-nav]'); if(n){const id=n.dataset.nav; if(clientOf(id)){state.client=id;state.view='client'}else{state.client=null;state.view=id} closeLayer(); refresh(); window.scrollTo(0,0); return}
-  const o=e.target.closest('[data-open]'); if(o){e.preventDefault(); openDrawer(o.dataset.open); return}
-  if(e.target.closest('[data-close]')){closeLayer(); return}
-  const a=e.target.closest('[data-add]'); if(a){openQuick(a.dataset.client); setTimeout(()=>{const s=document.getElementById('qKind'); if(s) s.value=a.dataset.add==='project'?'Nowy projekt':'Nowy wątek'},0); return}
-  const c=e.target.closest('[data-copy]'); if(c){const el=document.getElementById(c.dataset.copy);const txt=el.value!==undefined&&el.tagName==='TEXTAREA'?el.value:el.textContent;
-    const ok=()=>toast('Skopiowano'); const fb=()=>{try{const r=document.createRange();if(el.select)el.select();else{r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}toast('Zaznaczono — naciśnij ⌘C')}catch(_){}};
-    try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(_){fb()} return}
-  const t=e.target.closest('[data-toast]'); if(t){toast(t.dataset.toast); return}
-  const th=e.target.closest('[data-th]'); if(th){state.theme=th.dataset.th;try{localStorage.setItem('cd-theme',state.theme)}catch(_){}applyTheme();refresh();return}
+function applyTheme(){const r=document.documentElement;if(ui.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',ui.theme)}
+document.addEventListener('click',ev=>{
+  const g=(s)=>ev.target.closest(s);let el;
+  if(el=g('[data-done]')){if(el.tagName==='INPUT')ev.preventDefault();toggleDone(el.dataset.done);return}
+  if(el=g('[data-nav]')){const id=el.dataset.nav;if(C(id)){ui.client=id}else{ui.client=null;ui.view=id}closeLayer();refresh();scrollTo(0,0);return}
+  if(el=g('[data-open]')){ev.preventDefault();openDrawer(el.dataset.open);return}
+  if(el=g('[data-task]')){const t=S.tasks.find(x=>x.id===el.dataset.task);if(t)taskEditor(t,false);return}
+  if(g('[data-close2]')||(g('[data-close]')&&g('#layer2'))){closeLayer(2);return}
+  if(g('[data-close]')){closeLayer();return}
+  if(el=g('[data-newtask]')){newTask({due:el.dataset.newtask||null,ctx:el.dataset.ctx,who:el.dataset.who||'me'});return}
+  if(el=g('[data-newpap]')){newTask({cat:'pap',client:el.dataset.newpap||ui.client||'ORL',ctx:el.dataset.ctx,recur:{k:'mday',n:5},p:2});return}
+  if(el=g('[data-newthread]')){entEditor('t',el.dataset.client||(el.dataset.newthread?P(el.dataset.newthread).client:ui.client||'ORL'),el.dataset.newthread||null);return}
+  if(el=g('[data-newproject]')){entEditor('p',el.dataset.newproject);return}
+  if(el=g('[data-qupd]')){quickUpd(el.dataset.qupd);return}
+  if(el=g('[data-mail]')){mailModal(S.tasks.find(x=>x.id===el.dataset.mail));return}
+  if(el=g('[data-addneed]')){needEditor({client:el.dataset.addneed,ctx:el.dataset.ctx});return}
+  if(el=g('[data-addfixed]')){S.booking.fixed.push({id:uid(),person:'kk',client:el.dataset.addfixed||ui.client||'ORL',project:null,md:0.5,note:''});commit();if(ui.client){ui.client=null;ui.view='booking';refresh()}toast('Dodano pozycję — uzupełnij w tabeli');return}
+  if(el=g('[data-delfx]')){S.booking.fixed=S.booking.fixed.filter(f=>f.id!==el.dataset.delfx);commit();return}
+  if(el=g('[data-delnd]')){S.booking.needs=S.booking.needs.filter(f=>f.id!==el.dataset.delnd);commit();return}
+  if(el=g('[data-bv]')){ui.bookView=el.dataset.bv;refresh();return}
+  if(el=g('[data-at]')){ui.archTab=el.dataset.at;refresh();return}
+  if(el=g('[data-cal]')){ui.cal=el.dataset.cal||null;refresh();return}
+  if(el=g('[data-tl]')){const tl=document.getElementById('tl');tl.scrollLeft+=(+el.dataset.tl)*520;return}
+  if(el=g('[data-color]')){const e=ENT(ui.drawer);e.color=el.dataset.color;commit();return}
+  if(el=g('[data-setst]')){const e=ENT(ui.drawer);setStatus(e,el.dataset.setst);commit();toast('Status: '+ST[e.status]);return}
+  if(el=g('[data-toproj]')){const t=TH(el.dataset.toproj);const p={id:t.id,client:t.client,name:t.name,color:'purple',status:t.status,since:t.since,desc:t.desc,links:t.links,updates:[{d:TODAY(),t:'Wątek zamieniony w projekt.'},...t.updates]};S.projects.push(p);S.threads=S.threads.filter(x=>x!==t);S.tasks.forEach(k=>{if(k.thread===t.id){k.thread=null;k.project=p.id}});commit();openDrawer(p.id);toast('Wątek jest teraz projektem — historia przeniesiona');return}
+  if(el=g('[data-addlink]')){modal(`<h3>Link / plik</h3><form id="fL" class="formgrid"><label class="f">Nazwa<input type="text" id="lN" required placeholder="np. Wycena FE (SharePoint)"></label><label class="f">Adres<input type="url" id="lU" required placeholder="https://…"></label><div class="formrow full"><button class="btn primary" type="submit">Dodaj</button><button class="btn" type="button" data-close2>Anuluj</button></div></form>`,2);document.getElementById('fL').onsubmit=e2=>{e2.preventDefault();const e=ENT(el.dataset.addlink);e.links=e.links||[];e.links.push([document.getElementById('lN').value,document.getElementById('lU').value]);closeLayer(2);commit()};return}
+  if(el=g('[data-pick]')){const cb=ui.pick;closeModal();cb&&cb(el.dataset.pick);return}
+  if(el=g('[data-add]')){const k=el.dataset.add,c=el.dataset.client||null;closeLayer();
+    if(k==='task')newTask({client:c||ui.client||'ORL'});else if(k==='pap')newTask({cat:'pap',client:c||ui.client||'ORL',recur:{k:'mday',n:5},p:2});else if(k==='term')newTask({cat:'term',client:c||ui.client||'ORL',lead:[30,14,7],p:2});
+    else if(k==='upd')pickEntity(id=>quickUpd(id),c);else if(k==='thread')entEditor('t',c||ui.client||'ORL');else if(k==='project')entEditor('p',c||ui.client||'ORL');else if(k==='need')needEditor({client:c});return}
+  if(el=g('[data-copy]')){const t=document.getElementById(el.dataset.copy);const txt=t.value!==undefined?t.value:t.textContent;const fb=()=>{try{t.select();toast('Zaznaczono — naciśnij ⌘C')}catch(_){}};try{navigator.clipboard.writeText(txt).then(()=>toast('Skopiowano'),fb)}catch(_){fb()}return}
+  if(el=g('[data-toast]')){toast(el.dataset.toast);return}
+  if(el=g('[data-th]')){ui.theme=el.dataset.th;try{localStorage.setItem('cd-theme',ui.theme)}catch(_){}applyTheme();refresh();return}
+  if(el=g('[data-act]')){const a=el.dataset.act;
+    if(a==='addmenu')addMenu(el,el.dataset.client);if(a==='paste')pasteModal();if(a==='settings')settings();
+    if(a==='notifdemo'){closeModal();notif('Centrum Dowodzenia · jutro','INEA › Certyfikat SSL · Mail do Filipa i Krzysztofa (wygasa 12.11)')}
+    if(a==='nextday'){S.today=add(S.today,1);closeModal();commit();toast('Jest '+fmtD(S.today)+' — wczorajsze zrobione są w Archiwum')}
+    if(a==='reset'){S=seed();closeModal();commit();toast('Przywrócono dane przykładowe')}
+    if(a==='addperson'){S.people.push({id:uid(),name:'Nowa osoba',role:'Funkcja'});commit()}
+    if(a==='regen'){refresh();toast('Wygenerowano od nowa')}
+    if(a==='bookcopy'){const nw=add(monday(TODAY()),7);const it=S.booking.needs.filter(n=>n.week===nw&&n.status!=='odrzucone');const by={};it.forEach(n=>{(by[n.person]=by[n.person]||[]).push(n)});
+      const txt=`Booking — tydzień ${fmt(nw)}\n\n`+Object.entries(by).map(([p,a])=>`${pname(p)} (${PER(p)?PER(p).role:''}):\n`+a.map(n=>`– ${C(n.client).name}${n.project?' › '+P(n.project).name:''}: ${n.md??'?'} MD — ${n.note}`).join('\n')).join('\n\n')+`\n\nStały booking:\n`+S.booking.fixed.map(f=>`– ${pname(f.person)}: ${C(f.client).name}${f.project?' › '+P(f.project).name:''} ${f.md??'?'} MD/tydz.`).join('\n');
+      try{navigator.clipboard.writeText(txt).then(()=>toast('Skopiowano podpowiedź na booking'),()=>toast('Nie udało się skopiować'))}catch(_){toast('Nie udało się skopiować')}}
+    return}
 });
-document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k; if(k!=null&&REFS[+k]){REFS[+k].done=e.target.checked; const open=document.querySelector('.drawer'); const id=open&&open.querySelector('.eyebrow').textContent.split('·')[1]; refresh(); if(open&&id) openDrawer(id.trim()); if(e.target.checked) toast('Zrobione ✓')}});
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape') closeLayer();
-  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.getElementById('q').focus()}
-  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='n'){e.preventDefault();openQuick()}
+document.addEventListener('change',ev=>{const el=ev.target;
+  if(el.dataset.ef&&ui.drawer){const e=ENT(ui.drawer);const f=el.dataset.ef;if(f==='status')setStatus(e,el.value);else e[f]=el.value||(f==='deadline'?null:'');save();refresh();if(f==='status')openDrawer(ui.drawer);return}
+  if(el.dataset.fx){const f=S.booking.fixed.find(x=>x.id===el.dataset.fx);if(el.dataset.f==='where'){const [c,p]=el.value.split('|');f.client=c;f.project=p||null}else f[el.dataset.f]=el.dataset.f==='md'?(el.value===''?null:+el.value):el.value;save();refresh();return}
+  if(el.dataset.nd){const n=S.booking.needs.find(x=>x.id===el.dataset.nd);if(el.dataset.f==='where'){const [c,p]=el.value.split('|');n.client=c;n.project=p||null}else n[el.dataset.f]=el.dataset.f==='md'?(el.value===''?null:+el.value):el.value;save();refresh();return}
+  if(el.dataset.pp){const p=PER(el.dataset.pp);p[el.dataset.f]=el.value;save();refresh();return}
+  if(el.id==='personSel'){ui.person=el.value;refresh();return}
+  if(el.id==='archClient'){ui.archClient=el.value;refresh();return}
 });
-document.getElementById('q').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const q=e.target.value.toLowerCase().trim();if(!q)return;const hit=[...PROJECTS,...THREADS].find(t=>(t.id+' '+t.name+' '+(t.ref||'')+' '+t.ball).toLowerCase().includes(q));if(hit)openDrawer(hit.id);else toast('Brak wyników dla „'+e.target.value+'”')});
-document.getElementById('btnPaste').onclick=openPaste;
-document.getElementById('btnQuick').onclick=()=>openQuick();
-document.getElementById('btnSettings').onclick=openSettings;
-applyTheme(); refresh();
-setTimeout(()=>notif('Centrum Dowodzenia · 8:45','3 zaległe · 6 na dziś · 4 wątki bez sygnału'),900);
+document.addEventListener('keydown',ev=>{
+  if(ev.key==='Escape'){if(document.getElementById('layer2').innerHTML)closeLayer(2);else closeLayer()}
+  if((ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase()==='k'){ev.preventDefault();document.getElementById('q').focus()}
+  if((ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase()==='n'){ev.preventDefault();newTask({client:ui.client||'ORL'})}
+});
+document.getElementById('q').addEventListener('keydown',ev=>{if(ev.key!=='Enter')return;const q=ev.target.value.toLowerCase().trim();if(!q)return;
+  const e=[...S.projects,...S.threads].find(x=>(x.id+' '+x.name).toLowerCase().includes(q));if(e){openDrawer(e.id);return}
+  const t=S.tasks.find(x=>x.title.toLowerCase().includes(q));if(t){taskEditor(t,false);return}toast('Brak wyników dla „'+ev.target.value+'”')});
+applyTheme();refresh();
+setTimeout(()=>{const o=open();notif('Centrum Dowodzenia · 8:45',`${o.filter(t=>t.due&&t.due<TODAY()).length} zaległe · ${o.filter(t=>t.due===TODAY()).length} na dziś`)},900);
 })();
 </script>
